@@ -1,0 +1,1438 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0a0f1d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Central de Atendimentos — Nação Invencível</title>
+<style>
+:root{
+  --bg:#0a0f1d;--card:#121a2f;--hov:#18233f;--inp:#0d1425;--bd:#1f2d4d;
+  --tx:#f1f5f9;--tx2:#94a3b8;--ac:#3b82f6;--ac2:#2563eb;--acs:rgba(59,130,246,.16);
+  --m:#38bdf8;--f:#ec4899;--y:#eab308;--em:#10b981;--pu:#a855f7;--warn:#f59e0b;--dg:#ef4444;
+  color-scheme:dark;box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{background:var(--bg)}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--tx);line-height:1.45;min-height:100vh;overflow-x:hidden}
+#app{max-width:700px;margin:0 auto;padding:14px 14px 48px}
+button{font-family:inherit;cursor:pointer;border:0;outline:0;color:inherit;transition:transform .12s,background .18s}
+button:active{transform:scale(.97)}
+input,select,textarea{font-family:inherit;font-size:16px;color:var(--tx);background:var(--inp);border:1px solid var(--bd);border-radius:10px;padding:12px;width:100%;outline:0}
+input:focus,select:focus,textarea:focus{border-color:var(--ac)}
+textarea{resize:vertical;min-height:76px}
+label{display:block;font-size:.74rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--tx2);margin:12px 0 6px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:16px;margin-bottom:14px;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.head{display:flex;align-items:center;gap:12px;padding:6px 2px 14px}
+.badge{width:44px;height:44px;border-radius:13px;background:var(--acs);border:1px solid rgba(59,130,246,.45);color:var(--ac);display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
+.badge.coord-b{background:rgba(16,185,129,.16);border-color:rgba(16,185,129,.45);color:var(--em)}
+.head h1{font-size:1.12rem;line-height:1.2}
+.head p{font-size:.75rem;color:var(--ac);font-weight:700;text-transform:uppercase;letter-spacing:.05em;margin-top:2px}
+.head .coord{font-size:.73rem;color:var(--tx2);font-weight:500;text-transform:none;letter-spacing:0;margin-top:2px}
+.grow{flex:1;min-width:0}
+.btn{background:linear-gradient(135deg,var(--ac),var(--ac2));color:#fff;font-weight:700;font-size:.94rem;padding:13px 16px;border-radius:12px;width:100%;box-shadow:0 6px 18px rgba(59,130,246,.3)}
+.btn-em{background:linear-gradient(135deg,#10b981,#059669);color:#042f2e;font-weight:800;font-size:.94rem;padding:13px 16px;border-radius:12px;width:100%;box-shadow:0 6px 18px rgba(16,185,129,.28)}
+.btn2{background:var(--card);border:1px solid var(--bd);font-weight:600;font-size:.86rem;padding:10px 14px;border-radius:10px;color:var(--tx)}
+.btn2:hover{background:var(--hov)}
+.btn-wa{background:rgba(16,185,129,.14);color:#34d399;border:1px solid rgba(16,185,129,.45);font-weight:700;font-size:.86rem;padding:10px 14px;border-radius:10px;width:100%}
+.btn-wa:hover{background:rgba(16,185,129,.22)}
+.btn-yel{background:linear-gradient(135deg,#eab308,#ca8a04);color:#1f1600;font-weight:800;font-size:.92rem;padding:13px 16px;border-radius:12px;width:100%;box-shadow:0 6px 16px rgba(234,179,8,.25);margin-bottom:14px}
+.sm{width:auto;padding:9px 14px;font-size:.84rem;border-radius:10px;box-shadow:none}
+.dgr{background:rgba(239,68,68,.14);color:var(--dg);border:1px solid rgba(239,68,68,.4);font-weight:700;padding:11px;border-radius:10px;width:100%}
+.tribes{display:grid;gap:10px;margin-top:14px}
+.tribe{background:var(--inp);border:1px solid var(--bd);border-radius:14px;padding:16px;font-size:1.05rem;font-weight:700;text-align:left;display:flex;justify-content:space-between;align-items:center}
+.tribe:hover{border-color:var(--ac);background:var(--acs)}
+.tribe.coord-entry{background:linear-gradient(135deg,rgba(16,185,129,.18),rgba(59,130,246,.14));border-color:rgba(16,185,129,.55);color:#ecfdf5;margin-top:6px}
+.tribe.coord-entry small{display:block;font-size:.76rem;font-weight:500;color:#a7f3d0;margin-top:2px}
+.tabs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px;background:var(--card);border:1px solid var(--bd);padding:5px;border-radius:14px;margin-bottom:14px}
+.tab{background:transparent;color:var(--tx2);font-weight:600;font-size:.84rem;padding:10px 6px;border-radius:10px;white-space:nowrap}
+.tab.on{background:var(--hov);color:var(--tx);box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.role-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.role-btn{background:var(--inp);border:1px solid var(--bd);color:var(--tx2);font-weight:700;font-size:.88rem;padding:11px;border-radius:10px}
+.role-btn.on{background:var(--acs);border-color:var(--ac);color:var(--tx)}
+.mnav{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.mnav b{font-size:1.1rem}
+.ic{width:40px;height:40px;border-radius:10px;background:var(--inp);border:1px solid var(--bd);font-size:1.1rem}
+.prog{display:flex;justify-content:space-between;margin-top:14px;font-size:.88rem;color:var(--tx2)}
+.prog b{color:var(--ac)}
+.track{height:8px;background:var(--inp);border-radius:9px;margin-top:8px;overflow:hidden}
+.fill{height:100%;background:linear-gradient(90deg,var(--ac),var(--m));border-radius:9px;transition:width .3s}
+.guest-bar{display:flex;align-items:center;justify-content:space-between;margin-top:12px;padding:8px 12px;border-radius:10px;background:rgba(234,179,8,.13);border:1px solid rgba(234,179,8,.38);font-size:.82rem;color:#fde047;font-weight:600}
+.guest-bar b{font-size:.9rem;color:#fef08a}
+.flt{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:14px}
+.fb{background:var(--card);border:1px solid var(--bd);color:var(--tx2);font-size:.82rem;font-weight:600;padding:10px 4px;border-radius:10px}
+.fb.on{background:var(--acs);border-color:var(--ac);color:var(--tx)}
+.gh{display:flex;justify-content:space-between;align-items:center;font-size:.8rem;font-weight:800;letter-spacing:.08em;color:var(--tx2);margin:18px 2px 8px}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:8px}
+.row{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:12px;margin-bottom:8px}
+.row.ok{border-color:rgba(59,130,246,.5);background:linear-gradient(135deg,var(--card),rgba(59,130,246,.1))}
+.row.fem{background:#f7e8ef;border-color:#e5bfd1;color:#1e1b2e}
+.row.fem.ok{background:linear-gradient(135deg,#fcebf3,#f5d6e6);border-color:#ec4899}
+.row.fem .nm{color:#1e1b2e}
+.row.fem .nm small{color:#5b4b63}
+.row.fem .pp{background:#fef3c7;color:#b45309}
+.row.fem .pd{background:#fce7f3;color:#be185d;border:1px solid #f9a8d4}
+.row.fem .btn2{background:#ffffff;border-color:#e5bfd1;color:#1e1b2e}
+.row.fem .btn2:hover{background:#fdf2f8}
+.row.fem .btn.sm{background:linear-gradient(135deg,#db2777,#be185d);color:#fff}
+.row.yel{background:#fef9c3;border-color:#eab308;color:#1f1600}
+.row.yel.ok{background:linear-gradient(135deg,#fefce8,#fef08a);border-color:#ca8a04}
+.row.yel .nm{color:#1f1600}
+.row.yel .nm small{color:#5c4807}
+.row.yel .pd{background:#fde047;color:#713f12;border:1px solid #ca8a04}
+.row.yel .pp{background:#ffedd5;color:#9a3412}
+.row.yel .btn.sm{background:linear-gradient(135deg,#ca8a04,#a16207);color:#fff}
+.tag-mini{display:inline-block;font-size:.68rem;font-weight:800;padding:2px 7px;border-radius:6px;background:rgba(161,98,7,.16);color:#713f12;margin-left:6px;vertical-align:middle}
+.nm{font-weight:600;word-break:break-word}
+.nm small{display:block;font-weight:400;font-size:.76rem;color:var(--tx2);margin-top:2px}
+.pill{font-size:.68rem;font-weight:800;text-transform:uppercase;letter-spacing:.05em;padding:4px 8px;border-radius:20px;white-space:nowrap}
+.pp{background:rgba(245,158,11,.14);color:var(--warn)}
+.pd{background:var(--acs);color:var(--ac)}
+.empty{color:var(--tx2);font-size:.88rem;text-align:center;padding:16px}
+.add{display:grid;grid-template-columns:1fr 120px;gap:8px;margin-top:6px}
+.add .btn{grid-column:1/3}
+.mb{position:fixed;inset:0;background:rgba(0,0,0,.74);display:flex;align-items:flex-end;justify-content:center;z-index:20;padding:0}
+.mbox{background:var(--card);border:1px solid var(--bd);border-radius:20px 20px 0 0;width:100%;max-width:700px;max-height:92vh;overflow:auto;padding:18px 16px calc(18px + env(safe-area-inset-bottom,0px))}
+.mbox h2{font-size:1.1rem;margin-bottom:2px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.hist-card{background:var(--inp);border:1px solid var(--bd);border-radius:14px;padding:12px;margin-bottom:10px}
+.hist-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;flex-wrap:wrap}
+.hist-title{font-weight:700;font-size:.92rem;color:var(--tx)}
+.hist-by{font-size:.75rem;color:var(--m);font-weight:600}
+.hist-line{font-size:.83rem;color:var(--tx2);margin-top:4px;word-break:break-word}
+.hist-line b{color:var(--tx)}
+.hist-acts{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+.hist-acts button{flex:1;min-width:80px;padding:8px 10px;font-size:.8rem}
+.hide{display:none}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ac2);color:#fff;padding:12px 18px;border-radius:12px;font-size:.9rem;font-weight:600;z-index:30;max-width:90%;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+.note{font-size:.82rem;color:var(--tx2);margin:6px 0 12px}
+
+/* DASHBOARD STYLES */
+.kpi-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:14px}
+.kpi{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:14px;position:relative;overflow:hidden}
+.kpi::after{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:var(--kpi-c,var(--ac))}
+.kpi-val{font-size:1.55rem;font-weight:800;line-height:1.1;margin-top:4px}
+.kpi-lbl{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--tx2)}
+.kpi-sub{font-size:.76rem;color:var(--tx2);margin-top:4px}
+.charts-grid{display:grid;grid-template-columns:1fr;gap:14px;margin-bottom:14px}
+@media(min-width:560px){.charts-grid{grid-template-columns:1fr 1fr}}
+.chart-card{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:16px;display:flex;flex-direction:column;align-items:center}
+.chart-title{font-size:.82rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--tx2);align-self:flex-start;margin-bottom:12px}
+.donut-wrap{position:relative;width:156px;height:156px;display:flex;align-items:center;justify-content:center}
+.donut-center{position:absolute;text-align:center}
+.donut-center b{display:block;font-size:1.45rem;line-height:1.1}
+.donut-center span{font-size:.7rem;color:var(--tx2);text-transform:uppercase;font-weight:700}
+.legend{width:100%;margin-top:14px;display:grid;gap:6px}
+.leg-row{display:flex;align-items:center;justify-content:space-between;font-size:.82rem;color:var(--tx2)}
+.leg-left{display:flex;align-items:center;gap:8px}
+.leg-dot{width:10px;height:10px;border-radius:3px;flex-shrink:0}
+.leg-row b{color:var(--tx)}
+.insight-box{background:linear-gradient(135deg,rgba(16,185,129,.14),rgba(59,130,246,.12));border:1px solid rgba(16,185,129,.42);border-radius:16px;padding:15px;margin-bottom:14px}
+.insight-box.warn{background:linear-gradient(135deg,rgba(245,158,11,.14),rgba(239,68,68,.08));border-color:rgba(245,158,11,.45)}
+.insight-head{font-size:.78rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:#34d399;margin-bottom:6px;display:flex;align-items:center;gap:6px}
+.insight-box.warn .insight-head{color:#fbbf24}
+.insight-text{font-size:.88rem;color:var(--tx);line-height:1.5}
+.bar-list{display:grid;gap:10px;margin-top:10px}
+.bar-item-top{display:flex;justify-content:space-between;font-size:.82rem;margin-bottom:4px}
+.bar-track{height:8px;background:var(--inp);border-radius:99px;overflow:hidden}
+.bar-fill{height:100%;border-radius:99px}
+.chip-wrap{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chip{background:var(--inp);border:1px solid var(--bd);color:var(--tx);font-size:.78rem;font-weight:600;padding:5px 10px;border-radius:999px}
+.chip b{color:var(--m)}
+.tribe-stat-card{background:var(--inp);border:1px solid var(--bd);border-radius:14px;padding:13px;margin-bottom:10px}
+.tribe-stat-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+.tribe-stat-name{font-weight:800;font-size:1rem}
+.tribe-stat-meta{font-size:.76rem;color:var(--tx2)}
+.tribe-stat-pills{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 10px}
+.mini-stat{font-size:.74rem;font-weight:700;padding:3px 8px;border-radius:8px;background:var(--card);border:1px solid var(--bd);color:var(--tx2)}
+.mini-stat b{color:var(--tx)}
+.status-ok{background:rgba(16,185,129,.16);color:#34d399;border:1px solid rgba(16,185,129,.4)}
+.status-wait{background:rgba(148,163,184,.12);color:#94a3b8;border:1px solid var(--bd)}
+.action-stack{display:grid;gap:10px;margin-top:20px}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="modal"></div>
+<div id="toast" class="toast hide" role="status"></div>
+<script>
+var TR=['Manassés','Judá','Aser','Benjamim','Efraim'];
+var MN=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+var OCCS=['Encontro Jovem','Algo a +','Domingo','Vigília','Evento'];
+var DOTS=['🟢','🔵','🟣','🟠','🟡'];
+var COORD='Coordenadores: Obreiros José Júnior e Carla';
+var COORD_REP='(Coordenação: Obreiros José Júnior e Carla)';
+var STORE_PRE='inv5_';
+
+var mode='pick'; // 'pick' | 'tribe' | 'coord'
+var tribe=null,D=null,ym=null,flt='all',tab='a',tt=null,pickRole='Líder';
+var coordSubTribe=null; // null = visão geral da Nação, ou nome da tribo selecionada pelo coordenador
+
+function $(s){return document.querySelector(s)}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v);return true}catch(e){return v===undefined?null:false}}
+function iso(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function br(s){return s?s.split('-').reverse().join('/'):''}
+function brToIso(s){var m=String(s||'').match(/(\d{2})\/(\d{2})\/(\d{4})/);return m?m[3]+'-'+m[2]+'-'+m[1]:''}
+function mlabel(targetYm){var p=(targetYm||ym).split('-');return MN[+p[1]-1]+' '+p[0]}
+function toast(t){var e=$('#toast');e.textContent=t;e.classList.remove('hide');clearTimeout(tt);tt=setTimeout(function(){e.classList.add('hide')},2800)}
+function uid(pre){return (pre||'y')+Date.now().toString(36)+Math.random().toString(36).slice(2,5)}
+function aid(){return 'a'+Date.now().toString(36)+Math.random().toString(36).slice(2,5)}
+function whoAmI(){var r=D&&D.role?D.role:'Líder';var n=D&&D.leader?D.leader.trim():'';return n?r+': '+n:r}
+function attDot(i){return DOTS[i%DOTS.length]}
+
+function toB64(str){
+  try{return btoa(unescape(encodeURIComponent(str)))}catch(e){return ''}
+}
+function fromB64(str){
+  try{return decodeURIComponent(escape(atob(str)))}catch(e){return ''}
+}
+
+function normList(v){
+  if(!v)return [];
+  if(Array.isArray(v))return v.filter(Boolean);
+  if(typeof v==='object')return [v];
+  return [];
+}
+
+function normalizeDataObj(obj){
+  if(!obj||!Array.isArray(obj.y)||typeof obj.a!=='object'||!obj.a)return {leader:'',role:'Líder',y:[],c:[],a:{}};
+  if(!obj.role)obj.role='Líder';
+  if(!Array.isArray(obj.c))obj.c=[];
+  Object.keys(obj.a).forEach(function(k){
+    var arr=normList(obj.a[k]).map(function(item){
+      if(!item.aid)item.aid=aid();
+      return item;
+    });
+    if(arr.length)obj.a[k]=arr; else delete obj.a[k];
+  });
+  return obj;
+}
+
+function readTribeData(t){
+  var r=ls(STORE_PRE+'d_'+t);
+  try{return normalizeDataObj(r?JSON.parse(r):null)}catch(e){return normalizeDataObj(null)}
+}
+
+function load(t){
+  tribe=t;
+  D=readTribeData(t);
+}
+function save(){if(!ls(STORE_PRE+'d_'+tribe,JSON.stringify(D)))toast('Não foi possível salvar neste navegador')}
+
+// Armazenamento dos relatórios importados pelo Coordenador: inv5_coord_{ym}_{tribe}
+function coordKey(targetYm,t){return STORE_PRE+'coord_'+targetYm+'_'+t}
+function getCoordReport(targetYm,t){
+  var raw=ls(coordKey(targetYm,t));
+  if(raw){
+    try{return JSON.parse(raw)}catch(e){}
+  }
+  // Se não houver importação manual, verifica se há dados locais da própria tribo nesse mês (útil para demonstração e para o próprio líder/coordenador)
+  var local=readTribeData(t);
+  var hasLocal=local.y.some(function(p){return normList(local.a[targetYm+'|'+p.id]).length>0}) ||
+               local.c.some(function(c){return c.ym===targetYm});
+  if(hasLocal){
+    return buildTribePayload(t,local,targetYm,'local');
+  }
+  return null;
+}
+function saveCoordReport(payload){
+  if(!payload||!payload.t||!payload.ym)return false;
+  payload.src='importado';
+  payload.importedAt=iso(new Date());
+  return ls(coordKey(payload.ym,payload.t),JSON.stringify(payload));
+}
+
+function recsOf(dataObj,targetYm,id){return normList((dataObj.a||{})[targetYm+'|'+id])}
+function recs(id){return recsOf(D,ym,id)}
+
+function isBaseActiveInMonth(dataObj,p,targetYm){
+  if(recsOf(dataObj,targetYm,p.id).length>0)return true;
+  if(p.addedYm&&targetYm<p.addedYm)return false;
+  if(p.removedYm&&targetYm>=p.removedYm)return false;
+  return true;
+}
+
+function basePplForMonth(targetYm,dataObj){
+  var src=dataObj||D;
+  return (src.y||[]).filter(function(p){return isBaseActiveInMonth(src,p,targetYm)}).sort(function(a,b){return a.n.localeCompare(b.n,'pt')});
+}
+
+function activeBaseNow(){
+  var curYm=ym||iso(new Date()).slice(0,7);
+  return D.y.filter(function(p){return !p.removedYm||curYm<p.removedYm}).sort(function(a,b){return a.n.localeCompare(b.n,'pt')});
+}
+
+function guestsForMonth(targetYm,dataObj){
+  var src=dataObj||D;
+  return (src.c||[]).filter(function(c){return c.ym===targetYm}).sort(function(a,b){return a.n.localeCompare(b.n,'pt')});
+}
+
+function findPerson(id){
+  var b=D.y.find(function(x){return x.id===id});
+  if(b)return {id:b.id,n:b.n,g:b.g,cat:'Base Forte',kind:'Base Forte',occ:'',isGuest:false,raw:b};
+  var c=D.c.find(function(x){return x.id===id});
+  if(c)return {id:c.id,n:c.n,g:c.g,cat:c.kind,kind:c.kind,occ:c.occ||'',isGuest:true,raw:c};
+  return null;
+}
+
+function guestTagText(p){
+  if(!p.isGuest)return '';
+  return p.kind==='Convidado'&&p.occ?(p.kind+': '+p.occ):p.kind;
+}
+
+// ============================================================================
+// CÁLCULO DE MÉTRICAS E GRÁFICOS SVG (DONUT)
+// ============================================================================
+function calcStats(dataObj,targetYm){
+  var base=basePplForMonth(targetYm,dataObj);
+  var baseM=base.filter(function(p){return p.g==='M'});
+  var baseF=base.filter(function(p){return p.g==='F'});
+  var doneBase=base.filter(function(p){return recsOf(dataObj,targetYm,p.id).length>0});
+  var doneM=baseM.filter(function(p){return recsOf(dataObj,targetYm,p.id).length>0});
+  var doneF=baseF.filter(function(p){return recsOf(dataObj,targetYm,p.id).length>0});
+  var pendBase=base.filter(function(p){return recsOf(dataObj,targetYm,p.id).length===0});
+
+  var guests=guestsForMonth(targetYm,dataObj);
+  var conv=guests.filter(function(c){return c.kind==='Convidado'});
+  var evang=guests.filter(function(c){return c.kind==='Evangelização'});
+
+  var totalSessions=0;
+  var occCount={};
+  OCCS.forEach(function(o){occCount[o]=0});
+  conv.forEach(function(c){if(occCount[c.occ]!=null)occCount[c.occ]++; else if(c.occ)occCount[c.occ]=1});
+
+  var fjuMap={'Esportes':0,'Mídia / Fotos / Vídeos':0,'Cultura / Artes':0,'Help':0,'Uniforça':0,'Arcanjos':0,'Universitários':0};
+  var upcoming=[];
+
+  base.forEach(function(p){
+    var ls=recsOf(dataObj,targetYm,p.id);
+    totalSessions+=ls.length;
+    ls.forEach(function(r){
+      collectInterests(r.gosta,fjuMap);
+      if(r.nx)upcoming.push({n:p.n,d:r.nx,cat:'Base Forte'});
+    });
+  });
+  guests.forEach(function(c){
+    var ls=recsOf(dataObj,targetYm,c.id);
+    totalSessions+=ls.length;
+    ls.forEach(function(r){
+      collectInterests(r.gosta,fjuMap);
+      if(r.nx)upcoming.push({n:c.n,d:r.nx,cat:c.kind});
+    });
+  });
+
+  upcoming.sort(function(a,b){return a.d.localeCompare(b.d)});
+  var pct=base.length?Math.round((doneBase.length/base.length)*100):0;
+
+  return {
+    baseTotal:base.length,
+    baseDone:doneBase.length,
+    basePend:pendBase.length,
+    pendList:pendBase,
+    baseMTotal:baseM.length,
+    baseMDone:doneM.length,
+    baseFTotal:baseF.length,
+    baseFDone:doneF.length,
+    convCount:conv.length,
+    evangCount:evang.length,
+    guestsTotal:guests.length,
+    totalPeople:doneBase.length+guests.length,
+    totalSessions:totalSessions,
+    pct:pct,
+    occCount:occCount,
+    fjuMap:fjuMap,
+    upcoming:upcoming
+  };
+}
+
+function collectInterests(txt,map){
+  if(!txt)return;
+  var t=txt.toLowerCase();
+  if(/esport|futebol|vôlei|volei|basquete|futsal/.test(t))map['Esportes']++;
+  if(/mídia|midia|foto|vídeo|video|film|edição|edicao/.test(t))map['Mídia / Fotos / Vídeos']++;
+  if(/cultura|música|musica|teatro|arte|dança|danca|coral/.test(t))map['Cultura / Artes']++;
+  if(/help|emocional/.test(t))map['Help']++;
+  if(/uniforça|uniforca/.test(t))map['Uniforça']++;
+  if(/arcanjo|evangeli/.test(t))map['Arcanjos']++;
+  if(/universit/.test(t))map['Universitários']++;
+}
+
+function donutSVG(segments,centerBig,centerSmall){
+  var r=58,cx=78,cy=78,circ=2*Math.PI*r;
+  var total=segments.reduce(function(s,x){return s+(x.val>0?x.val:0)},0);
+  var svg='<div class="donut-wrap"><svg width="156" height="156" viewBox="0 0 156 156">';
+  svg+='<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="none" stroke="#1f2d4d" stroke-width="18"></circle>';
+  if(total>0){
+    var offset=0;
+    segments.forEach(function(seg){
+      if(seg.val<=0)return;
+      var len=(seg.val/total)*circ;
+      svg+='<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="none" stroke="'+seg.color+'" stroke-width="18" stroke-dasharray="'+len.toFixed(2)+' '+(circ-len).toFixed(2)+'" stroke-dashoffset="'+(-offset).toFixed(2)+'" transform="rotate(-90 '+cx+' '+cy+')"></circle>';
+      offset+=len;
+    });
+  }
+  svg+='</svg><div class="donut-center"><b>'+esc(centerBig)+'</b><span>'+esc(centerSmall)+'</span></div></div>';
+  return svg;
+}
+
+function positiveNoteForTribe(st,tribeName){
+  if(st.baseTotal===0&&st.guestsTotal===0){
+    return {warn:false,title:'Pronto para começar',text:'Cadastre os jovens da Base Forte e registre os atendimentos de '+mlabel()+' para acompanhar a evolução da Tribo '+tribeName+' em tempo real.'};
+  }
+  if(st.pct===100&&st.guestsTotal>0){
+    return {warn:false,title:'✨ Liderança de Excelência!',text:'Parabéns, Tribo '+tribeName+'! 100% da Base Forte foi atendida ('+st.baseDone+'/'+st.baseTotal+') e ainda alcançou '+st.guestsTotal+' vidas entre Convidados ('+st.convCount+') e Evangelização ('+st.evangCount+'). Que cuidado inspirador — continue acompanhando os retornos agendados!'};
+  }
+  if(st.pct===100){
+    return {warn:false,title:'✨ Base Forte 100% Cuidada!',text:'Excelente constância da Tribo '+tribeName+'! Todos os '+st.baseDone+' jovens da Base Forte foram atendidos neste mês. Próximo desafio positivo: registrar também os convidados e evangelizações para expandir ainda mais a tribo.'};
+  }
+  if(st.pct>=70){
+    return {warn:false,title:'🚀 Ótimo Ritmo de Cuidado!',text:'A Tribo '+tribeName+' já cuidou de '+st.pct+'% da Base Forte ('+st.baseDone+' de '+st.baseTotal+'). Faltam apenas '+st.basePend+' jovem(ns) para fechar 100% do mês'+(st.guestsTotal?', além dos '+st.guestsTotal+' convidados/evangelizados já atendidos':'')+'. Vale um esforço final com os auxiliares!'};
+  }
+  return {warn:true,title:'💪 Foco nos Atendimentos do Mês',text:'Até agora '+st.baseDone+' de '+st.baseTotal+' jovens da Base Forte foram atendidos ('+st.pct+'%). Ainda restam '+st.basePend+' pendentes em '+mlabel()+'. Dividir a lista com os auxiliares ajuda a alcançar toda a tribo sem sobrecarga!'};
+}
+
+function renderDashboardHTML(dataObj,targetYm,tribeName,isReadOnly){
+  var st=calcStats(dataObj,targetYm);
+  var note=positiveNoteForTribe(st,tribeName);
+
+  var h='<div class="card"><div class="mnav"><button class="ic" data-a="mp" aria-label="Mês anterior">‹</button><b>'+mlabel(targetYm)+'</b><button class="ic" data-a="mn" aria-label="Próximo mês">›</button></div><p class="note" style="text-align:center;margin:8px 0 0">Resumo visual da Tribo '+esc(tribeName)+'</p></div>';
+
+  // Observação Positiva
+  h+='<div class="insight-box'+(note.warn?' warn':'')+'"><div class="insight-head">'+note.title+'</div><div class="insight-text">'+note.text+'</div></div>';
+
+  // KPIs
+  h+='<div class="kpi-grid">';
+  h+='<div class="kpi" style="--kpi-c:var(--em)"><div class="kpi-lbl">Base Forte Atendida</div><div class="kpi-val" style="color:var(--em)">'+st.baseDone+'/'+st.baseTotal+'</div><div class="kpi-sub">'+st.pct+'% concluído • '+st.basePend+' pendente(s)</div></div>';
+  h+='<div class="kpi" style="--kpi-c:var(--y)"><div class="kpi-lbl">Convidados no Mês</div><div class="kpi-val" style="color:var(--y)">'+st.convCount+'</div><div class="kpi-sub">Encontro, Algo a +, Domingo...</div></div>';
+  h+='<div class="kpi" style="--kpi-c:var(--pu)"><div class="kpi-lbl">Evangelização</div><div class="kpi-val" style="color:var(--pu)">'+st.evangCount+'</div><div class="kpi-sub">Vidas alcançadas no mês</div></div>';
+  h+='<div class="kpi" style="--kpi-c:var(--m)"><div class="kpi-lbl">Total de Atendimentos</div><div class="kpi-val" style="color:var(--m)">'+st.totalSessions+'</div><div class="kpi-sub">'+st.totalPeople+' pessoas atendidas no mês</div></div>';
+  h+='</div>';
+
+  // Rodas de Gráficos
+  var segCov=[
+    {val:st.baseDone,color:'#10b981',lbl:'Atendidos'},
+    {val:st.basePend,color:'#f59e0b',lbl:'Pendentes'}
+  ];
+  var segDist=[
+    {val:st.baseMDone,color:'#38bdf8',lbl:'Base Forte — Homens'},
+    {val:st.baseFDone,color:'#ec4899',lbl:'Base Forte — Mulheres'},
+    {val:st.convCount,color:'#eab308',lbl:'Convidados'},
+    {val:st.evangCount,color:'#a855f7',lbl:'Evangelização'}
+  ];
+
+  h+='<div class="charts-grid">';
+  h+='<div class="chart-card"><div class="chart-title">Cobertura da Base Forte</div>'+donutSVG(segCov,st.pct+'%','Cuidados')+'<div class="legend">';
+  segCov.forEach(function(s){h+='<div class="leg-row"><span class="leg-left"><span class="leg-dot" style="background:'+s.color+'"></span>'+s.lbl+'</span><b>'+s.val+'</b></div>'});
+  h+='</div></div>';
+
+  h+='<div class="chart-card"><div class="chart-title">Distribuição de Vidas Atendidas</div>'+donutSVG(segDist,String(st.totalPeople),'Pessoas')+'<div class="legend">';
+  segDist.forEach(function(s){h+='<div class="leg-row"><span class="leg-left"><span class="leg-dot" style="background:'+s.color+'"></span>'+s.lbl+'</span><b>'+s.val+'</b></div>'});
+  h+='</div></div>';
+  h+='</div>';
+
+  // Barras por Grupo & Ocasiões
+  var pM=st.baseMTotal?Math.round(st.baseMDone/st.baseMTotal*100):0;
+  var pF=st.baseFTotal?Math.round(st.baseFDone/st.baseFTotal*100):0;
+  h+='<div class="card"><div class="chart-title" style="margin-bottom:4px">Desempenho por Grupo</div><div class="bar-list">';
+  h+='<div><div class="bar-item-top"><span>👤 Homens (Base Forte)</span><b>'+st.baseMDone+'/'+st.baseMTotal+' ('+pM+'%)</b></div><div class="bar-track"><div class="bar-fill" style="width:'+pM+'%;background:#38bdf8"></div></div></div>';
+  h+='<div><div class="bar-item-top"><span>👩 Mulheres (Base Forte)</span><b>'+st.baseFDone+'/'+st.baseFTotal+' ('+pF+'%)</b></div><div class="bar-track"><div class="bar-fill" style="width:'+pF+'%;background:#ec4899"></div></div></div>';
+  h+='</div>';
+
+  if(st.convCount>0){
+    h+='<div class="chart-title" style="margin-top:16px;margin-bottom:6px">Origem dos Convidados</div><div class="chip-wrap">';
+    Object.keys(st.occCount).forEach(function(k){
+      if(st.occCount[k]>0)h+='<span class="chip">'+esc(k)+': <b>'+st.occCount[k]+'</b></span>';
+    });
+    h+='</div>';
+  }
+
+  var fjuKeys=Object.keys(st.fjuMap).filter(function(k){return st.fjuMap[k]>0}).sort(function(a,b){return st.fjuMap[b]-st.fjuMap[a]});
+  if(fjuKeys.length){
+    h+='<div class="chart-title" style="margin-top:16px;margin-bottom:6px">Projetos FJU mais citados pelos jovens</div><div class="chip-wrap">';
+    fjuKeys.forEach(function(k){
+      h+='<span class="chip">'+esc(k)+': <b>'+st.fjuMap[k]+'</b></span>';
+    });
+    h+='</div>';
+  }
+  h+='</div>';
+
+  if(st.basePend>0){
+    h+='<div class="card"><div class="chart-title" style="color:#fbbf24">⏳ Pendentes na Base Forte ('+st.basePend+')</div><div class="chip-wrap">';
+    st.pendList.forEach(function(p){h+='<span class="chip">'+(p.g==='M'?'👤 ':'👩 ')+esc(p.n)+'</span>'});
+    h+='</div></div>';
+  }
+
+  if(!isReadOnly){
+    h+='<div class="action-stack"><button class="btn-em" data-a="sendcoord">📤 Enviar ao Coordenador (WhatsApp)</button><button class="btn2" data-a="copy">📋 Copiar resumo completo do mês</button></div>';
+  }
+  return h;
+}
+
+// ============================================================================
+// PAYLOAD DO COORDENADOR (ENVIO DO LÍDER -> IMPORTAÇÃO NO PAINEL DA NAÇÃO)
+// ============================================================================
+function buildTribePayload(tribeName,dataObj,targetYm,srcTag){
+  var base=basePplForMonth(targetYm,dataObj).map(function(p){
+    return {id:p.id,n:p.n,g:p.g};
+  });
+  var guests=guestsForMonth(targetYm,dataObj).map(function(c){
+    return {id:c.id,ym:c.ym,n:c.n,g:c.g,kind:c.kind,occ:c.occ||''};
+  });
+  var attMap={};
+  base.forEach(function(p){
+    var ls=recsOf(dataObj,targetYm,p.id);
+    if(ls.length)attMap[targetYm+'|'+p.id]=ls;
+  });
+  guests.forEach(function(c){
+    var ls=recsOf(dataObj,targetYm,c.id);
+    if(ls.length)attMap[targetYm+'|'+c.id]=ls;
+  });
+  return {
+    v:5,
+    t:tribeName,
+    ym:targetYm,
+    leader:dataObj.leader||'',
+    role:dataObj.role||'Líder',
+    y:base,
+    c:guests,
+    a:attMap,
+    src:srcTag||'exportado'
+  };
+}
+
+function buildCoordMessage(){
+  var payload=buildTribePayload(tribe,D,ym,'whatsapp');
+  var code=toB64(JSON.stringify(payload));
+  var st=calcStats(D,ym);
+  var L=[];
+  L.push('*RELATÓRIO MENSAL PARA COORDENAÇÃO*');
+  L.push('*NAÇÃO INVENCÍVEL '+COORD_REP+'*');
+  L.push('*Tribo '+tribe+'* • '+mlabel());
+  if(D.leader)L.push((D.role||'Líder')+': '+D.leader);
+  L.push('');
+  L.push('📊 *Resumo Geral:*');
+  L.push('• Base Forte: '+st.baseDone+'/'+st.baseTotal+' ('+st.pct+'%)');
+  L.push('• Pendentes Base Forte: '+st.basePend);
+  L.push('• Convidados: '+st.convCount);
+  L.push('• Evangelização: '+st.evangCount);
+  L.push('• Total de atendimentos no mês: '+st.totalSessions);
+  if(st.basePend>0){
+    L.push('');
+    L.push('⏳ *Pendentes:* '+st.pendList.map(function(p){return p.n}).join(', '));
+  }
+  L.push('');
+  L.push('📦 *Código para o Painel do Coordenador (cole a mensagem toda no Painel da Nação):*');
+  L.push('[NI5:'+code+']');
+  return L.join('\n');
+}
+
+function parseCoordImport(raw){
+  var m=String(raw||'').match(/\[NI5:([A-Za-z0-9+/=]+)\]/);
+  if(!m)return null;
+  var jsonStr=fromB64(m[1]);
+  if(!jsonStr)return null;
+  try{
+    var p=JSON.parse(jsonStr);
+    if(!p||!p.t||!p.ym||!Array.isArray(p.y))return null;
+    if(!Array.isArray(p.c))p.c=[];
+    if(typeof p.a!=='object'||!p.a)p.a={};
+    return p;
+  }catch(e){return null}
+}
+
+// ============================================================================
+// RENDERIZAÇÃO PRINCIPAL
+// ============================================================================
+function render(){
+  var app=$('#app');
+  if(mode==='coord'){app.innerHTML=coordView();return}
+  if(mode==='pick'||!tribe){app.innerHTML=pick();return}
+  var baseCount=activeBaseNow().length;
+  var bodyHtml=tab==='a'?att():(tab==='d'?renderDashboardHTML(D,ym,tribe,false):jov());
+  app.innerHTML=head()
+    +'<div class="tabs">'
+    +'<button class="tab'+(tab==='a'?' on':'')+'" data-a="tab" data-v="a">Atendimentos</button>'
+    +'<button class="tab'+(tab==='d'?' on':'')+'" data-a="tab" data-v="d">Dashboard</button>'
+    +'<button class="tab'+(tab==='j'?' on':'')+'" data-a="tab" data-v="j">Base Forte ('+baseCount+')</button>'
+    +'</div>'+bodyHtml;
+}
+
+function head(){
+  var sub='Nação Invencível'+(D.leader?' • '+esc(D.role||'Líder')+': '+esc(D.leader):' • '+esc(D.role||'Líder'));
+  return '<div class="head"><div class="badge">🛡</div><div class="grow"><h1>Tribo '+esc(tribe)+'</h1><p>'+sub+'</p><p class="coord">'+COORD+'</p></div><button class="btn2" data-a="switch">Trocar</button></div>';
+}
+
+function pick(){
+  var h='<div class="head"><div class="badge">🛡</div><div class="grow"><h1>Central de Atendimentos</h1><p>Nação Invencível</p><p class="coord">'+COORD+'</p></div></div>';
+  h+='<div class="card"><label style="margin-top:0">Você é</label><div class="role-grid"><button class="role-btn'+(pickRole==='Líder'?' on':'')+'" data-a="prole" data-v="Líder">Líder</button><button class="role-btn'+(pickRole==='Auxiliar'?' on':'')+'" data-a="prole" data-v="Auxiliar">Auxiliar</button></div><label>Seu nome</label><input id="ld" placeholder="Ex: João" autocomplete="name"><label>Escolha a sua tribo</label><div class="tribes">';
+  TR.forEach(function(t){h+='<button class="tribe" data-a="tribe" data-v="'+t+'"><span>'+t+'</span><span>›</span></button>'});
+  h+='</div><label style="margin-top:18px">Acesso da Coordenação</label><button class="tribe coord-entry" data-a="opencoord"><div><span>📊 Painel da Nação (Coordenador)</span><small>Resumo geral de todas as tribos + colar relatórios dos líderes</small></div><span>›</span></button><p class="note" style="margin-top:14px">Os dados de cada tribo ficam salvos somente neste aparelho.</p></div>';
+  return h;
+}
+
+function att(){
+  var all=basePplForMonth(ym),nd=all.filter(function(p){return recs(p.id).length>0}).length,tot=all.length,pc=tot?Math.round(nd/tot*100):0;
+  var guests=guestsForMonth(ym);
+  var h='<div class="card"><div class="mnav"><button class="ic" data-a="mp" aria-label="Mês anterior">‹</button><b>'+mlabel()+'</b><button class="ic" data-a="mn" aria-label="Próximo mês">›</button></div><div class="prog"><span>Base Forte: <b>'+nd+' de '+tot+'</b></span><span>'+pc+'%</span></div><div class="track"><div class="fill" style="width:'+pc+'%"></div></div><div class="guest-bar"><span>⭐ Convidados / Evangelização no mês</span><b>'+guests.length+'</b></div></div>';
+  h+='<button class="btn-yel" data-a="newguest">+ Atender Convidado / Evangelização</button>';
+  h+='<div class="flt"><button class="fb'+(flt==='all'?' on':'')+'" data-a="flt" data-v="all">Todos ('+tot+')</button><button class="fb'+(flt==='p'?' on':'')+'" data-a="flt" data-v="p">Pendentes ('+(tot-nd)+')</button><button class="fb'+(flt==='d'?' on':'')+'" data-a="flt" data-v="d">Atendidos ('+nd+')</button></div>';
+
+  if(!tot)h+='<div class="card empty">Nenhum jovem da Base Forte neste mês. Vá na aba “Base Forte” para adicionar.</div>';
+  [['M','Base Forte — Homens','var(--m)'],['F','Base Forte — Mulheres','var(--f)']].forEach(function(g){
+    var l=all.filter(function(p){var has=recs(p.id).length>0;return p.g===g[0]&&(flt==='all'||(flt==='d')===has)});
+    var gt=all.filter(function(p){return p.g===g[0]}),gd=gt.filter(function(p){return recs(p.id).length>0}).length;
+    if(!gt.length)return;
+    h+='<div class="gh"><span><span class="dot" style="background:'+g[2]+'"></span>'+g[1].toUpperCase()+'</span><span>'+gd+'/'+gt.length+'</span></div>';
+    if(!l.length)h+='<div class="empty">Nenhum nesta lista.</div>';
+    l.forEach(function(p){
+      var list=recs(p.id),cnt=list.length,last=cnt?list[cnt-1]:null,meta='';
+      if(last){
+        meta='<small>Atendido em '+br(last.d)+(last.by?' • '+esc(last.by):'')+'</small>';
+        if(last.e)meta+='<small>Entrega de propósito ou retorno: '+br(last.e)+'</small>';
+        if(last.nx)meta+='<small>Próximo atendimento: '+br(last.nx)+'</small>';
+      }
+      var pillTxt=cnt===0?'Pendente':(cnt===1?'Atendido':cnt+' atend.');
+      var cls='row'+(p.g==='F'?' fem':'')+(cnt?' ok':'');
+      h+='<div class="'+cls+'"><div class="grow nm">'+esc(p.n)+meta+'</div><span class="pill '+(cnt?'pd':'pp')+'">'+pillTxt+'</span><button class="btn sm" data-a="at" data-id="'+p.id+'">'+(cnt?'Abrir':'Atender')+'</button></div>';
+    });
+  });
+
+  if(flt!=='p'){
+    h+='<div class="gh"><span><span class="dot" style="background:var(--y)"></span>CONVIDADOS E EVANGELIZAÇÃO</span><span>'+guests.length+'</span></div>';
+    if(!guests.length){
+      h+='<div class="empty">Nenhum convidado ou evangelizado atendido em '+mlabel()+'.</div>';
+    } else {
+      guests.forEach(function(c){
+        var list=recs(c.id),cnt=list.length,last=cnt?list[cnt-1]:null,meta='';
+        var tag=c.kind==='Convidado'&&c.occ?(c.kind+' • '+c.occ):c.kind;
+        if(last){
+          meta='<small>Atendido em '+br(last.d)+(last.by?' • '+esc(last.by):'')+'</small>';
+          if(last.e)meta+='<small>Entrega de propósito ou retorno: '+br(last.e)+'</small>';
+          if(last.nx)meta+='<small>Próximo atendimento: '+br(last.nx)+'</small>';
+        }
+        var icon=c.g==='M'?'👤 ':'👩 ';
+        var pillTxt=cnt>1?(cnt+' atend.'):'Atendido';
+        h+='<div class="row yel ok"><div class="grow nm">'+icon+esc(c.n)+'<span class="tag-mini">'+esc(tag)+'</span>'+meta+'</div><span class="pill pd">'+pillTxt+'</span><button class="btn sm" data-a="at" data-id="'+c.id+'">Abrir</button></div>';
+      });
+    }
+  }
+
+  h+='<div class="action-stack">';
+  h+='<button class="btn-em" data-a="sendcoord">📤 Enviar ao Coordenador (WhatsApp)</button>';
+  h+='<button class="btn" data-a="copy">📋 Copiar atendimentos do mês</button>';
+  h+='</div>';
+  h+='<p class="note" style="text-align:center;margin-top:8px">“Enviar ao Coordenador” gera o relatório pronto para o Painel da Nação.</p>';
+  return h;
+}
+
+function jov(){
+  var all=activeBaseNow();
+  var h='<div class="card"><label style="margin-top:0">Função</label><div class="role-grid"><button class="role-btn'+(D.role==='Líder'?' on':'')+'" data-a="srole" data-v="Líder">Líder</button><button class="role-btn'+(D.role==='Auxiliar'?' on':'')+'" data-a="srole" data-v="Auxiliar">Auxiliar</button></div><label>Seu nome ('+esc(D.role||'Líder')+')</label><input id="ldn" value="'+esc(D.leader)+'" placeholder="Seu nome" data-a="ldn"><label>Adicionar jovem na Base Forte</label><div class="add"><input id="nn" placeholder="Nome do jovem" autocomplete="off"><select id="ng"><option value="M">Homem</option><option value="F">Mulher</option></select><button class="btn" data-a="addy">Adicionar</button></div><p class="note" style="margin-top:10px;margin-bottom:0">A Base Forte permanece fixa para os meses seguintes. Se remover alguém, o histórico dos meses anteriores continua salvo.</p></div>';
+  [['M','Base Forte — Homens','var(--m)'],['F','Base Forte — Mulheres','var(--f)']].forEach(function(g){
+    var l=all.filter(function(p){return p.g===g[0]});
+    h+='<div class="gh"><span><span class="dot" style="background:'+g[2]+'"></span>'+g[1].toUpperCase()+'</span><span>'+l.length+'</span></div>';
+    if(!l.length)h+='<div class="empty">Ninguém ainda.</div>';
+    l.forEach(function(p){
+      var cls='row'+(p.g==='F'?' fem':'');
+      h+='<div class="'+cls+'"><div class="grow nm">'+esc(p.n)+'</div><button class="btn2" data-a="edy" data-id="'+p.id+'">Editar</button></div>';
+    });
+  });
+  return h+'<div class="card" style="margin-top:20px"><label style="margin-top:0">Backup de Segurança (Proteção contra perda/roubo)</label><p class="note">Como os dados ficam salvos só no seu aparelho, mande o backup para o seu próprio WhatsApp sempre que atualizar. Se trocar ou perder o celular, basta colar em Restaurar.</p><button class="btn-wa" style="margin-bottom:8px" data-a="bkwa">📲 Salvar Backup no meu WhatsApp</button><div class="two" style="margin-top:0"><button class="btn2" data-a="bk">Copiar código</button><button class="btn2" data-a="rs">Restaurar</button></div></div>';
+}
+
+// ============================================================================
+// PAINEL DA NAÇÃO (MODO COORDENADOR)
+// ============================================================================
+function coordView(){
+  var header='<div class="head"><div class="badge coord-b">📊</div><div class="grow"><h1>Painel da Nação</h1><p style="color:var(--em)">Nação Invencível • Visão do Coordenador</p><p class="coord">'+COORD+'</p></div><button class="btn2" data-a="switch">Sair</button></div>';
+
+  // Se o coordenador clicou para ver uma tribo específica
+  if(coordSubTribe){
+    var rep=getCoordReport(ym,coordSubTribe);
+    var h=header+'<button class="btn2" style="width:100%;margin-bottom:14px" data-a="coordback">‹ Voltar ao Geral da Nação</button>';
+    if(!rep){
+      return h+'<div class="card empty">Nenhum relatório da Tribo '+esc(coordSubTribe)+' em '+mlabel()+'.</div>';
+    }
+    h+=renderDashboardHTML(rep,ym,coordSubTribe,true);
+    // Lista detalhada dos atendimentos da tribo para o coordenador ler e ajudar
+    var base=basePplForMonth(ym,rep),guests=guestsForMonth(ym,rep);
+    h+='<div class="gh"><span>DETALHE DOS ATENDIMENTOS — TRIBO '+esc(coordSubTribe).toUpperCase()+'</span><span>'+(rep.leader?esc(rep.leader):'')+'</span></div>';
+    var any=false;
+    base.forEach(function(p){
+      var ls=recsOf(rep,ym,p.id);
+      if(!ls.length)return;
+      any=true;
+      ls.forEach(function(r,idx){
+        h+='<div class="hist-card"><div class="hist-top"><span class="hist-title">'+(p.g==='M'?'👤 ':'👩 ')+esc(p.n)+' • '+attDot(idx)+' Atend. '+(idx+1)+' ('+br(r.d)+')</span>'+(r.by?'<span class="hist-by">'+esc(r.by)+'</span>':'')+'</div>';
+        if(r.o)h+='<div class="hist-line"><b>Obs:</b> '+esc(r.o)+'</div>';
+        if(r.p)h+='<div class="hist-line"><b>Propósito:</b> '+esc(r.p)+'</div>';
+        if(r.fb)h+='<div class="hist-line"><b>Feedback / Ideia:</b> '+esc(r.fb)+'</div>';
+        if(r.gosta)h+='<div class="hist-line"><b>Mais gosta na FJU:</b> '+esc(r.gosta)+'</div>';
+        if(r.e)h+='<div class="hist-line"><b>Entrega/Retorno:</b> '+br(r.e)+'</div>';
+        if(r.nx)h+='<div class="hist-line"><b>Próximo atendimento:</b> '+br(r.nx)+'</div>';
+        h+='</div>';
+      });
+    });
+    guests.forEach(function(c){
+      var ls=recsOf(rep,ym,c.id);
+      ls.forEach(function(r,idx){
+        any=true;
+        var tag=c.kind==='Convidado'&&c.occ?(c.kind+': '+c.occ):c.kind;
+        h+='<div class="hist-card" style="border-color:rgba(234,179,8,.5)"><div class="hist-top"><span class="hist-title">⭐ '+(c.g==='M'?'👤 ':'👩 ')+esc(c.n)+' ('+esc(tag)+') — '+br(r.d)+'</span>'+(r.by?'<span class="hist-by">'+esc(r.by)+'</span>':'')+'</div>';
+        if(r.o)h+='<div class="hist-line"><b>Obs / Guerra:</b> '+esc(r.o)+'</div>';
+        if(r.p)h+='<div class="hist-line"><b>Propósito:</b> '+esc(r.p)+'</div>';
+        if(r.fb)h+='<div class="hist-line"><b>Feedback:</b> '+esc(r.fb)+'</div>';
+        if(r.gosta)h+='<div class="hist-line"><b>Mais gosta na FJU:</b> '+esc(r.gosta)+'</div>';
+        if(r.e)h+='<div class="hist-line"><b>Entrega/Retorno:</b> '+br(r.e)+'</div>';
+        if(r.nx)h+='<div class="hist-line"><b>Próximo atendimento:</b> '+br(r.nx)+'</div>';
+        h+='</div>';
+      });
+    });
+    if(!any)h+='<div class="empty">Nenhum atendimento registrado neste mês.</div>';
+    if(rep.src==='importado'){
+      h+='<button class="dgr" style="margin-top:12px" data-a="delcoord" data-v="'+esc(coordSubTribe)+'">Remover relatório importado de '+esc(coordSubTribe)+'</button>';
+    }
+    return h;
+  }
+
+  // Visão Geral da Nação Invencível
+  var h=header;
+  h+='<div class="card"><div class="mnav"><button class="ic" data-a="mp" aria-label="Mês anterior">‹</button><b>'+mlabel()+'</b><button class="ic" data-a="mn" aria-label="Próximo mês">›</button></div><p class="note" style="text-align:center;margin:8px 0 0">Consolidado geral de todas as tribos</p></div>';
+  h+='<button class="btn-em" style="margin-bottom:14px" data-a="openimpcoord">📥 Colar Relatório de Líder (WhatsApp)</button>';
+
+  var reports=[],totBase=0,totDone=0,totPend=0,totDoneM=0,totDoneF=0,totConv=0,totEvang=0,totSessions=0;
+  var tribeRows=[];
+
+  TR.forEach(function(t){
+    var rep=getCoordReport(ym,t);
+    if(rep){
+      var st=calcStats(rep,ym);
+      reports.push({t:t,rep:rep,st:st});
+      totBase+=st.baseTotal;
+      totDone+=st.baseDone;
+      totPend+=st.basePend;
+      totDoneM+=st.baseMDone;
+      totDoneF+=st.baseFDone;
+      totConv+=st.convCount;
+      totEvang+=st.evangCount;
+      totSessions+=st.totalSessions;
+      tribeRows.push({t:t,rep:rep,st:st});
+    } else {
+      tribeRows.push({t:t,rep:null,st:null});
+    }
+  });
+
+  var nationPct=totBase?Math.round((totDone/totBase)*100):0;
+  var totPeople=totDone+totConv+totEvang;
+
+  // Insight da Coordenação
+  if(!reports.length){
+    h+='<div class="insight-box"><div class="insight-head">📊 Aguardando relatórios de '+mlabel()+'</div><div class="insight-text">Toque em <b>Colar Relatório de Líder</b> assim que os líderes enviarem pelo WhatsApp para montar o painel completo da Nação Invencível. (Dica: volte para <b>Novembro 2026</b> na setinha ‹ para ver um exemplo pronto!)</div></div>';
+  } else {
+    var mostPend=reports.slice().sort(function(a,b){return b.st.basePend-a.st.basePend})[0];
+    var bestTribe=reports.slice().sort(function(a,b){return (b.st.pct-a.st.pct)||(b.st.guestsTotal-a.st.guestsTotal)})[0];
+    var msg='A Nação Invencível soma <b>'+totPeople+' vidas atendidas</b> em '+mlabel()+' ('+reports.length+' de '+TR.length+' tribos no painel). ';
+    if(totPend===0){
+      msg+='Destaque positivo: 100% da Base Forte das tribos enviadas foi atendida, com '+(totConv+totEvang)+' convidados e evangelizados!';
+    } else {
+      msg+='Destaque: Tribo <b>'+esc(bestTribe.t)+'</b> ('+bestTribe.st.pct+'%). ';
+      if(mostPend.st.basePend>0)msg+='Ponto de apoio: Tribo <b>'+esc(mostPend.t)+'</b> tem '+mostPend.st.basePend+' pendente(s) caso a coordenação queira ajudar nos atendimentos.';
+    }
+    h+='<div class="insight-box'+(totPend>5?' warn':'')+'"><div class="insight-head">🌟 Visão da Coordenação</div><div class="insight-text">'+msg+'</div></div>';
+  }
+
+  // KPIs da Nação
+  h+='<div class="kpi-grid">';
+  h+='<div class="kpi" style="--kpi-c:var(--em)"><div class="kpi-lbl">Base Forte da Nação</div><div class="kpi-val" style="color:var(--em)">'+totDone+'/'+totBase+'</div><div class="kpi-sub">'+nationPct+'% atendidos • '+totPend+' pendentes</div></div>';
+  h+='<div class="kpi" style="--kpi-c:var(--y)"><div class="kpi-lbl">Convidados Geral</div><div class="kpi-val" style="color:var(--y)">'+totConv+'</div><div class="kpi-sub">Todas as tribos no mês</div></div>';
+  h+='<div class="kpi" style="--kpi-c:var(--pu)"><div class="kpi-lbl">Evangelização Geral</div><div class="kpi-val" style="color:var(--pu)">'+totEvang+'</div><div class="kpi-sub">Alcançados no mês</div></div>';
+  h+='<div class="kpi" style="--kpi-c:var(--m)"><div class="kpi-lbl">Tribos Recebidas</div><div class="kpi-val" style="color:var(--m)">'+reports.length+'/'+TR.length+'</div><div class="kpi-sub">'+totSessions+' atendimentos totais</div></div>';
+  h+='</div>';
+
+  // Rodas de Gráficos da Nação
+  var segCov=[{val:totDone,color:'#10b981',lbl:'Atendidos'},{val:totPend,color:'#f59e0b',lbl:'Pendentes'}];
+  var segDist=[
+    {val:totDoneM,color:'#38bdf8',lbl:'Base Forte — Homens'},
+    {val:totDoneF,color:'#ec4899',lbl:'Base Forte — Mulheres'},
+    {val:totConv,color:'#eab308',lbl:'Convidados'},
+    {val:totEvang,color:'#a855f7',lbl:'Evangelização'}
+  ];
+  h+='<div class="charts-grid">';
+  h+='<div class="chart-card"><div class="chart-title">Cobertura Geral — Nação</div>'+donutSVG(segCov,nationPct+'%','Base Forte')+'<div class="legend">';
+  segCov.forEach(function(s){h+='<div class="leg-row"><span class="leg-left"><span class="leg-dot" style="background:'+s.color+'"></span>'+s.lbl+'</span><b>'+s.val+'</b></div>'});
+  h+='</div></div>';
+
+  h+='<div class="chart-card"><div class="chart-title">Vidas Alcançadas — Nação</div>'+donutSVG(segDist,String(totPeople),'Pessoas')+'<div class="legend">';
+  segDist.forEach(function(s){h+='<div class="leg-row"><span class="leg-left"><span class="leg-dot" style="background:'+s.color+'"></span>'+s.lbl+'</span><b>'+s.val+'</b></div>'});
+  h+='</div></div>';
+  h+='</div>';
+
+  // Lista separada de cada tribo com botão para abrir individualmente
+  h+='<div class="gh"><span>TRIBOS DA NAÇÃO INVENCÍVEL</span><span>'+reports.length+'/'+TR.length+'</span></div>';
+  tribeRows.forEach(function(item){
+    if(item.rep){
+      var st=item.st;
+      h+='<div class="tribe-stat-card">';
+      h+='<div class="tribe-stat-top"><div><div class="tribe-stat-name">Tribo '+esc(item.t)+'</div><div class="tribe-stat-meta">'+(item.rep.leader?esc(item.rep.leader)+' • ':'')+(item.rep.src==='local'?'Dados locais':'Relatório recebido')+'</div></div><span class="pill status-ok">'+st.pct+'%</span></div>';
+      h+='<div class="bar-track"><div class="bar-fill" style="width:'+st.pct+'%;background:linear-gradient(90deg,#10b981,#38bdf8)"></div></div>';
+      h+='<div class="tribe-stat-pills"><span class="mini-stat">Base Forte: <b>'+st.baseDone+'/'+st.baseTotal+'</b></span><span class="mini-stat">Pendentes: <b>'+st.basePend+'</b></span><span class="mini-stat">Convidados: <b>'+st.convCount+'</b></span><span class="mini-stat">Evangel.: <b>'+st.evangCount+'</b></span></div>';
+      h+='<button class="btn2" style="width:100%" data-a="coordtribe" data-v="'+esc(item.t)+'">Ver atendimentos da Tribo '+esc(item.t)+' ›</button>';
+      h+='</div>';
+    } else {
+      h+='<div class="tribe-stat-card" style="opacity:.72"><div class="tribe-stat-top"><div><div class="tribe-stat-name">Tribo '+esc(item.t)+'</div><div class="tribe-stat-meta">Aguardando envio do líder em '+mlabel()+'</div></div><span class="pill status-wait">Pendente</span></div></div>';
+    }
+  });
+
+  if(reports.length){
+    h+='<button class="btn" style="margin-top:14px" data-a="copycoord">📋 Copiar Resumo Geral da Nação</button>';
+  }
+  return h;
+}
+
+function buildNationSummaryText(){
+  var L=[];
+  L.push('*RESUMO GERAL — NAÇÃO INVENCÍVEL*');
+  L.push('*'+COORD_REP+'*');
+  L.push('📋 '+mlabel());
+  var totBase=0,totDone=0,totPend=0,totConv=0,totEvang=0,lines=[];
+  TR.forEach(function(t){
+    var rep=getCoordReport(ym,t);
+    if(!rep){lines.push('⚪ *Tribo '+t+':* Aguardando envio');return}
+    var st=calcStats(rep,ym);
+    totBase+=st.baseTotal;totDone+=st.baseDone;totPend+=st.basePend;totConv+=st.convCount;totEvang+=st.evangCount;
+    var ic=st.pct===100?'🟢':(st.pct>=70?'🔵':'🟡');
+    lines.push(ic+' *Tribo '+t+'* ('+(rep.leader||'Líder')+') — Base Forte: '+st.baseDone+'/'+st.baseTotal+' ('+st.pct+'%) | Conv.: '+st.convCount+' | Evang.: '+st.evangCount+(st.basePend?' | Pend.: '+st.basePend:''));
+  });
+  var pct=totBase?Math.round(totDone/totBase*100):0;
+  L.push('');
+  L.push('📊 *TOTAIS DA NAÇÃO:*');
+  L.push('• Base Forte: '+totDone+'/'+totBase+' ('+pct+'%)');
+  L.push('• Pendentes: '+totPend);
+  L.push('• Convidados: '+totConv);
+  L.push('• Evangelização: '+totEvang);
+  L.push('• Total de vidas atendidas: '+(totDone+totConv+totEvang));
+  L.push('');
+  L.push('*POR TRIBO:*');
+  lines.forEach(function(ln){L.push('');L.push(ln)});
+  return L.join('\n');
+}
+
+// ============================================================================
+// MODAIS
+// ============================================================================
+function modal(h){$('#modal').innerHTML=h?'<div class="mb" data-a="bg"><div class="mbox">'+h+'</div></div>':''}
+
+function openImpCoordModal(){
+  modal('<h2>Colar Relatório de Líder</h2><p class="note">Peça ao líder da tribo para clicar em <b>Enviar ao Coordenador</b> e mandar no seu WhatsApp. Depois copie a mensagem inteira e cole abaixo:</p><textarea id="coordtxt" style="min-height:190px" placeholder="Cole aqui a mensagem recebida do líder no WhatsApp..."></textarea><div class="two"><button class="btn2" data-a="cm">Cancelar</button><button class="btn-em" data-a="doimpcoord">Importar para o Painel</button></div>');
+}
+
+function openSendCoordModal(){
+  var msg=buildCoordMessage();
+  var waUrl='https://wa.me/?text='+encodeURIComponent(msg);
+  var h='<h2>Enviar ao Coordenador</h2><p class="note">Escolha como deseja enviar o relatório de <b>'+mlabel()+'</b> da Tribo <b>'+esc(tribe)+'</b> para o WhatsApp dos Coordenadores (Obreiros José Júnior e Carla):</p>';
+  h+='<div class="action-stack" style="margin-top:8px">';
+  h+='<button class="btn-em" data-a="sendcoordwa">📲 Abrir WhatsApp com o Relatório</button>';
+  h+='<button class="btn" data-a="copycoordmsg">📋 Copiar Mensagem para Colar no WhatsApp</button>';
+  h+='<button class="btn2" data-a="cm">Fechar</button>';
+  h+='</div>';
+  modal(h);
+}
+
+function openNewGuest(){
+  var h='<h2>Novo Convidado / Evangelização</h2><p class="note">Registro em '+mlabel()+' (fica salvo no bloco amarelo deste mês)</p>';
+  h+='<button class="btn-wa" style="margin-bottom:8px" data-a="impguestwa">📥 Colar do WhatsApp (Obreiro / Auxiliar)</button>';
+  h+='<label>Categoria</label><select id="gkind" data-a="gkindchg"><option value="Convidado">Convidado</option><option value="Evangelização">Evangelização</option></select>';
+  h+='<div id="goccwrap"><label>Onde veio (Ocasião)</label><select id="gocc">'+OCCS.map(function(o){return '<option value="'+o+'">'+o+'</option>'}).join('')+'</select></div>';
+  h+='<label>Nome</label><input id="gn" placeholder="Nome da pessoa" autocomplete="off">';
+  h+='<label>Grupo</label><select id="gg"><option value="M">Homem</option><option value="F">Mulher</option></select>';
+  h+='<label>Atendido por (Líder ou Auxiliar)</label><input id="fby" value="'+esc(whoAmI())+'">';
+  h+='<label>Data do atendimento</label><input type="date" id="fd" value="'+iso(new Date())+'">';
+  h+='<label>Observação (Guerras que passa / O que precisa)</label><textarea id="fo" placeholder="Situação atual, lutas que enfrenta, o que precisa..."></textarea>';
+  h+='<label>Propósito passado (Ficar com Deus / Versículos)</label><textarea id="fp" placeholder="Propósito de buscar a Deus e versículos específicos..."></textarea>';
+  h+='<label>Feedback e ideia do jovem</label><textarea id="ffb" placeholder="O que achou, sugestões ou percepções..."></textarea>';
+  h+='<label>O que mais gosta / se interessou na FJU</label><textarea id="fgosta" placeholder="Ex: Esportes, Cultura, Mídia, Help, Convivência..."></textarea>';
+  h+='<label>Entrega de propósito ou retorno</label><input type="date" id="fe" value="">';
+  h+='<label>Próximo atendimento</label><input type="date" id="fnx" value="">';
+  h+='<div class="two"><button class="btn2" data-a="cm">Cancelar</button><button class="btn" data-a="snewguest">Salvar</button></div>';
+  modal(h);
+}
+
+function openHistory(id){
+  var p=findPerson(id);
+  if(!p)return;
+  var list=recs(id);
+  if(!list.length){openAtForm(id,-1);return}
+  var tag=p.isGuest?' • '+guestTagText(p):' • Base Forte';
+  var h='<h2>'+(p.g==='M'?'👤 ':'👩 ')+esc(p.n)+'</h2><p class="note">Atendimentos de '+mlabel()+' ('+list.length+')'+esc(tag)+'</p>';
+  list.forEach(function(r,idx){
+    h+='<div class="hist-card"><div class="hist-top"><span class="hist-title">'+attDot(idx)+' Atendimento '+(idx+1)+' — '+br(r.d)+'</span>'+(r.by?'<span class="hist-by">'+esc(r.by)+'</span>':'')+'</div>';
+    if(r.o)h+='<div class="hist-line"><b>Obs:</b> '+esc(r.o)+'</div>';
+    if(r.p)h+='<div class="hist-line"><b>Propósito:</b> '+esc(r.p)+'</div>';
+    if(r.fb)h+='<div class="hist-line"><b>Feedback / Ideia:</b> '+esc(r.fb)+'</div>';
+    if(r.gosta)h+='<div class="hist-line"><b>O que mais gosta na FJU:</b> '+esc(r.gosta)+'</div>';
+    if(r.e)h+='<div class="hist-line"><b>Entrega de propósito ou retorno:</b> '+br(r.e)+'</div>';
+    if(r.nx)h+='<div class="hist-line"><b>Próximo atendimento:</b> '+br(r.nx)+'</div>';
+    h+='<div class="hist-acts"><button class="btn2" data-a="edat" data-id="'+id+'" data-idx="'+idx+'">Editar</button><button class="btn2" data-a="cpyone" data-id="'+id+'" data-idx="'+idx+'">Copiar</button><button class="btn2" style="color:var(--dg);border-color:rgba(239,68,68,.35)" data-a="dlat" data-id="'+id+'" data-idx="'+idx+'">Excluir</button></div></div>';
+  });
+  h+='<div class="two"><button class="btn" data-a="newat" data-id="'+id+'">+ Novo atendimento</button><button class="btn-wa" data-a="impwa" data-id="'+id+'">Colar do WhatsApp</button></div>';
+  h+='<div class="two" style="margin-top:8px"><button class="btn2" data-a="cpyall" data-id="'+id+'">Copiar todos do mês</button><button class="btn2" data-a="shyall" data-id="'+id+'">Compartilhar</button></div>';
+  if(p.isGuest){
+    h+='<div class="two" style="margin-top:8px"><button class="btn-yel" style="margin:0;padding:10px" data-a="promote" data-id="'+id+'">Passar para Base Forte</button><button class="dgr" style="padding:10px" data-a="dlg" data-id="'+id+'">Excluir registro</button></div>';
+  }
+  h+='<button class="btn2" style="width:100%;margin-top:10px" data-a="cm">Fechar</button>';
+  modal(h);
+}
+
+function openAtForm(id,idx){
+  var p=findPerson(id);
+  if(!p)return;
+  var list=recs(id);
+  var isEdit=idx>=0&&list[idx];
+  var r=isEdit?list[idx]:{};
+  var num=isEdit?(idx+1):(list.length+1);
+  var byVal=isEdit?(r.by||whoAmI()):whoAmI();
+  var h='<h2>'+(p.g==='M'?'👤 ':'👩 ')+esc(p.n)+'</h2><p class="note">'+(isEdit?'Editando':'Novo')+' Atendimento '+num+' • '+mlabel()+(p.isGuest?' • '+esc(guestTagText(p)):' • Base Forte')+'</p>';
+  if(!isEdit){
+    h+='<button class="btn-wa" style="margin-bottom:8px" data-a="impwa" data-id="'+id+'">📥 Colar atendimento do WhatsApp (Auxiliar)</button>';
+  }
+  h+='<label>Atendido por (Líder ou Auxiliar)</label><input id="fby" value="'+esc(byVal)+'" placeholder="Ex: Líder: João ou Auxiliar: Carlos">';
+  h+='<label>Data do atendimento</label><input type="date" id="fd" value="'+(r.d||iso(new Date()))+'">';
+  h+='<label>Observação'+(p.isGuest?' (Guerras que passa / O que precisa)':'')+'</label><textarea id="fo" placeholder="Como o jovem está, o que foi conversado...">'+esc(r.o||'')+'</textarea>';
+  h+='<label>Propósito passado ao jovem</label><textarea id="fp" placeholder="O que foi proposto ao jovem...">'+esc(r.p||'')+'</textarea>';
+  h+='<label>Feedback e ideia do jovem</label><textarea id="ffb" placeholder="Sugestões, percepções ou ideias que o jovem trouxe...">'+esc(r.fb||'')+'</textarea>';
+  h+='<label>O que o jovem mais gosta na FJU</label><textarea id="fgosta" placeholder="Ex: Esportes, Mídia, Cultura, Reuniões, Convivência...">'+esc(r.gosta||'')+'</textarea>';
+  h+='<label>Entrega de propósito ou retorno</label><input type="date" id="fe" value="'+(r.e||'')+'">';
+  h+='<label>Próximo atendimento</label><input type="date" id="fnx" value="'+(r.nx||'')+'">';
+  h+='<div class="two"><button class="btn2" data-a="'+(list.length?'backhist':'cm')+'" data-id="'+id+'">Cancelar</button><button class="btn" data-a="sat" data-id="'+id+'" data-idx="'+idx+'">Salvar</button></div>';
+  h+='<div class="two" style="margin-top:8px"><button class="btn2" data-a="cpyform" data-id="'+id+'" data-idx="'+idx+'">Copiar atendimento</button><button class="btn2" data-a="shyform" data-id="'+id+'" data-idx="'+idx+'">Compartilhar</button></div>';
+  modal(h);
+}
+
+function openPasteWA(id){
+  var p=findPerson(id);
+  modal('<h2>Colar do WhatsApp</h2><p class="note">Cole abaixo a mensagem enviada pelo auxiliar (ou líder) para encaixar automaticamente na ficha de <b>'+esc(p.n)+'</b> em '+mlabel()+'.</p><textarea id="watext" style="min-height:190px" placeholder="Cole aqui a mensagem copiada do WhatsApp..."></textarea><div class="two"><button class="btn2" data-a="backhist" data-id="'+id+'">Cancelar</button><button class="btn" data-a="doimpwa" data-id="'+id+'">Encaixar atendimento</button></div>');
+}
+
+function openPasteGuestWA(){
+  modal('<h2>Colar Convidado / Evangelização</h2><p class="note">Cole a mensagem que o auxiliar ou obreiro enviou no WhatsApp. O sistema puxa automaticamente o nome, sexo, categoria, ocasião e o atendimento completo para '+mlabel()+':</p><textarea id="gwatext" style="min-height:190px" placeholder="Cole aqui a mensagem copiada do WhatsApp..."></textarea><div class="two"><button class="btn2" data-a="newguest">Voltar</button><button class="btn-em" data-a="doimpguestwa">Criar e Encaixar</button></div>');
+}
+
+function parseGuestMeta(raw){
+  var text=String(raw||'').replace(/\r/g,'');
+  var meta={n:'',g:'M',kind:'Convidado',occ:'Encontro Jovem'};
+  if(/ATENDIMENTO JOVEM[^\n]*EVANGELIZA/i.test(text)||/\((?:Homem|Mulher)\s*[—-]\s*Evangeliza/i.test(text)){
+    meta.kind='Evangelização';
+    meta.occ='';
+  }
+  var pm=text.match(/[👤👩]\s*\*?(?:\d+\.\s*)?([^\*\n\(]+?)\*?\s*\((Homem|Mulher)(?:\s*[—-]\s*([^\)]+))?\)/i);
+  if(pm){
+    meta.n=pm[1].trim();
+    meta.g=/mulher/i.test(pm[2])?'F':'M';
+    if(pm[3]){
+      var tag=pm[3].trim();
+      if(/evangeliza/i.test(tag)){
+        meta.kind='Evangelização';
+        meta.occ='';
+      } else {
+        meta.kind='Convidado';
+        var om=tag.match(/Convidado\s*[:•\-]\s*(.+)/i);
+        var occTxt=om?om[1].trim():tag;
+        var foundOcc=OCCS.find(function(o){return o.toLowerCase()===occTxt.toLowerCase()});
+        meta.occ=foundOcc||occTxt||'Encontro Jovem';
+      }
+    }
+  }
+  return meta;
+}
+
+function openY(id){
+  var p=D.y.find(function(x){return x.id===id});
+  modal('<h2>Editar jovem (Base Forte)</h2><label>Nome</label><input id="en" value="'+esc(p.n)+'"><label>Grupo</label><select id="eg"><option value="M"'+(p.g==='M'?' selected':'')+'>Homem</option><option value="F"'+(p.g==='F'?' selected':'')+'>Mulher</option></select><div class="two"><button class="btn2" data-a="cm">Cancelar</button><button class="btn" data-a="sey" data-id="'+id+'">Salvar</button></div><button class="dgr" style="margin-top:10px" data-a="dly" data-id="'+id+'">Remover da tribo (mantém histórico passado)</button>');
+}
+
+// ============================================================================
+// RELATÓRIOS WHATSAPP (INDIVIDUAL E MENSAL)
+// ============================================================================
+function pushAttLines(L,r,idx){
+  var headLine=attDot(idx)+' *Atendimento '+(idx+1)+(r.d?' — '+br(r.d):'')+(r.by?' ('+r.by+')':'')+'*';
+  L.push(headLine);
+  var items=[];
+  if(r.o)items.push('• *Obs:* '+r.o);
+  if(r.p)items.push('• *Propósito:* '+r.p);
+  if(r.fb)items.push('• *Feedback / Ideia:* '+r.fb);
+  if(r.gosta)items.push('• *O que mais gosta na FJU:* '+r.gosta);
+  if(r.e)items.push('• *Entrega de propósito ou retorno:* '+br(r.e));
+  if(r.nx)items.push('• *Próximo atendimento:* '+br(r.nx));
+  items.forEach(function(it){
+    L.push('');
+    L.push(it);
+  });
+}
+
+function report(){
+  var L=[],ids=basePplForMonth(ym),dn=ids.filter(function(p){return recs(p.id).length>0});
+  var guests=guestsForMonth(ym).filter(function(c){return recs(c.id).length>0});
+  L.push('*ATENDIMENTO JOVEM — NAÇÃO INVENCÍVEL*');
+  L.push('*'+COORD_REP+'*');
+  L.push('*Tribo '+tribe+'*');
+  if(D.leader)L.push((D.role||'Líder')+': '+D.leader);
+  L.push('📋 '+mlabel()+' — Base Forte: '+dn.length+'/'+ids.length+' | Convidados/Evangelização: '+guests.length);
+
+  [['M','Base Forte — Homens','👤','Homem'],['F','Base Forte — Mulheres','👩','Mulher']].forEach(function(g){
+    var a=dn.filter(function(p){return p.g===g[0]});if(!a.length)return;
+    L.push('','*'+g[1].toUpperCase()+'*');
+    a.forEach(function(p,i){
+      var list=recs(p.id);
+      L.push('');
+      L.push(g[2]+' *'+(i+1)+'. '+p.n+'* ('+g[3]+')'+(list.length>1?' — '+list.length+' atendimentos':''));
+      list.forEach(function(r,idx){
+        L.push('');
+        pushAttLines(L,r,idx);
+      });
+    });
+  });
+
+  if(guests.length){
+    L.push('','*⭐ CONVIDADOS E EVANGELIZAÇÃO*');
+    guests.forEach(function(c,i){
+      var list=recs(c.id);
+      var icon=c.g==='M'?'👤':'👩',gen=c.g==='M'?'Homem':'Mulher';
+      var tag=c.kind==='Convidado'&&c.occ?(c.kind+': '+c.occ):c.kind;
+      L.push('');
+      L.push(icon+' *'+(i+1)+'. '+c.n+'* ('+gen+' — '+tag+')'+(list.length>1?' — '+list.length+' atendimentos':''));
+      list.forEach(function(r,idx){
+        L.push('');
+        pushAttLines(L,r,idx);
+      });
+    });
+  }
+
+  var pe=ids.filter(function(p){return recs(p.id).length===0});
+  if(pe.length)L.push('','⏳ *Pendentes Base Forte ('+pe.length+'):* '+pe.map(function(p){return p.n}).join(', '));
+  return L.join('\n');
+}
+
+function singleReport(id,r,idx){
+  var p=findPerson(id);
+  var icon=p.g==='M'?'👤':'👩',gen=p.g==='M'?'Homem':'Mulher';
+  var catUpper=p.cat.toUpperCase();
+  var detail=p.isGuest?' ('+gen+' — '+guestTagText(p)+')':' ('+gen+')';
+  var L=[
+    '*ATENDIMENTO JOVEM — '+catUpper+'*',
+    '*Nação Invencível '+COORD_REP+'*',
+    '*Tribo '+tribe+'*'
+  ];
+  if(r.by)L.push(r.by); else if(D.leader)L.push((D.role||'Líder')+': '+D.leader);
+  L.push('',icon+' *'+p.n+'*'+detail,'📋 Atendimento de '+mlabel(),'');
+  pushAttLines(L,r,idx);
+  return L.join('\n');
+}
+
+function youthAllReport(id){
+  var p=findPerson(id),list=recs(id);
+  var icon=p.g==='M'?'👤':'👩',gen=p.g==='M'?'Homem':'Mulher';
+  var catUpper=p.cat.toUpperCase();
+  var detail=p.isGuest?' ('+gen+' — '+guestTagText(p)+')':' ('+gen+')';
+  var L=[
+    '*ATENDIMENTO JOVEM — '+catUpper+'*',
+    '*Nação Invencível '+COORD_REP+'*',
+    '*Tribo '+tribe+'*'
+  ];
+  if(D.leader)L.push((D.role||'Líder')+': '+D.leader);
+  L.push('',icon+' *'+p.n+'*'+detail+(list.length>1?' — '+list.length+' atendimentos':''),'📋 '+mlabel());
+  list.forEach(function(r,idx){
+    L.push('');
+    pushAttLines(L,r,idx);
+  });
+  return L.join('\n');
+}
+
+function readFormRec(){
+  return {
+    aid:aid(),
+    by:$('#fby')?$('#fby').value.trim():whoAmI(),
+    d:$('#fd')?$('#fd').value:iso(new Date()),
+    o:$('#fo')?$('#fo').value.trim():'',
+    p:$('#fp')?$('#fp').value.trim():'',
+    fb:$('#ffb')?$('#ffb').value.trim():'',
+    gosta:$('#fgosta')?$('#fgosta').value.trim():'',
+    e:$('#fe')?$('#fe').value:'',
+    nx:$('#fnx')?$('#fnx').value:''
+  };
+}
+
+function parseWA(raw){
+  var text=String(raw||'').replace(/\r/g,'').trim();
+  if(!text)return [];
+  text=text.replace(/^\[\d{1,2}:\d{2}(?:,\s*\d{1,2}\/\d{1,2}\/\d{2,4})?\]\s*[^:]+:\s*/gm,'');
+  var headerBy='';
+  var hm=text.match(/^\s*((?:Líder|Lider|Auxiliar)\s*:\s*[^\n]+)/im);
+  if(hm)headerBy=hm[1].replace(/\*/g,'').trim();
+
+  var lines=text.split('\n');
+  var blocks=[],cur=[];
+  lines.forEach(function(ln){
+    if(/(?:Atendimento\s+\d+)/i.test(ln)){
+      if(cur.length)blocks.push(cur.join('\n'));
+      cur=[ln];
+    } else {
+      cur.push(ln);
+    }
+  });
+  if(cur.length)blocks.push(cur.join('\n'));
+
+  var parsed=[];
+  blocks.forEach(function(blk){
+    var obj={aid:aid(),d:'',o:'',p:'',fb:'',gosta:'',e:'',nx:'',by:headerBy};
+    var blines=blk.split('\n');
+    var curField=null;
+
+    blines.forEach(function(rawLine){
+      var clean=rawLine.replace(/\*/g,'').trim();
+      if(!clean)return;
+
+      var mHead=clean.match(/Atendimento\s+\d+[^0-9]*(\d{2}\/\d{2}\/\d{4})?(?:.*?\(([^)]+)\))?/i);
+      if(mHead){
+        if(mHead[1])obj.d=brToIso(mHead[1]);
+        if(mHead[2])obj.by=mHead[2].trim();
+        curField=null;
+        return;
+      }
+
+      var mDate=clean.match(/^[•\-\s]*Atendido em\s*:\s*(\d{2}\/\d{2}\/\d{4})/i);
+      if(mDate){obj.d=brToIso(mDate[1]);curField=null;return}
+
+      var mBy=clean.match(/^[•\-\s]*((?:Líder|Lider|Auxiliar)\s*:\s*.+)$/i);
+      if(mBy&&!obj.by){obj.by=mBy[1].trim();curField=null;return}
+
+      var mObs=clean.match(/^[•\-\s]*(?:Obs|Observação|Observacao)\s*:\s*(.*)$/i);
+      if(mObs){obj.o=mObs[1].trim();curField='o';return}
+
+      var mProp=clean.match(/^[•\-\s]*(?:Propósito passado|Propósito|Proposito passado|Proposito)\s*:\s*(.*)$/i);
+      if(mProp){obj.p=mProp[1].trim();curField='p';return}
+
+      var mFb=clean.match(/^[•\-\s]*(?:Feedback\s*\/\s*Ideia|Feedback e ideia|Feedback|Ideia)\s*:\s*(.*)$/i);
+      if(mFb){obj.fb=mFb[1].trim();curField='fb';return}
+
+      var mGosta=clean.match(/^[•\-\s]*(?:O que mais gosta na FJU|O que o jovem mais gosta na FJU|Mais gosta na FJU)\s*:\s*(.*)$/i);
+      if(mGosta){obj.gosta=mGosta[1].trim();curField='gosta';return}
+
+      var mEnt=clean.match(/^[•\-\s]*(?:Entrega de propósito ou retorno|Entrega de proposito ou retorno|Entrega do propósito|Entrega do proposito|Entregar até|Entregar ate)\s*:\s*(\d{2}\/\d{2}\/\d{4})/i);
+      if(mEnt){obj.e=brToIso(mEnt[1]);curField=null;return}
+
+      var mNx=clean.match(/^[•\-\s]*(?:Próximo atendimento|Proximo atendimento)\s*:\s*(\d{2}\/\d{2}\/\d{4})/i);
+      if(mNx){obj.nx=brToIso(mNx[1]);curField=null;return}
+
+      if(/^(ATENDIMENTO JOVEM|NAÇÃO INVENCÍVEL|NACAO INVENCIVEL|\(Coordenação|Tribo |BASE FORTE|HOMENS|MULHERES|⭐|📋|👤|👩|⏳)/i.test(clean)){
+        curField=null;return;
+      }
+
+      if(curField){
+        obj[curField]=obj[curField]?(obj[curField]+'\n'+clean):clean;
+      }
+    });
+
+    if(obj.d||obj.o||obj.p||obj.fb||obj.gosta||obj.e||obj.nx){
+      if(!obj.d)obj.d=iso(new Date());
+      parsed.push(obj);
+    }
+  });
+  return parsed;
+}
+
+function fbCopy(t){try{var x=document.createElement('textarea');x.value=t;x.style.cssText='position:fixed;top:0;opacity:0';document.body.appendChild(x);x.focus();x.select();x.setSelectionRange(0,t.length);var ok=document.execCommand('copy');x.remove();return ok}catch(e){return false}}
+function copyTxt(t,msg){
+  function done(ok){if(ok)toast(msg);else modal('<h2>Copie o texto</h2><p class="note">Não consegui copiar automaticamente. Segure no texto, selecione tudo e copie.</p><textarea id="ct" style="min-height:220px" readonly>'+esc(t)+'</textarea><button class="btn" style="margin-top:12px" data-a="cm">Fechar</button>')}
+  if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(t).then(function(){done(true)},function(){done(fbCopy(t))});else done(fbCopy(t));
+}
+
+document.addEventListener('change',function(e){
+  if(e.target.id==='gkind'){
+    var w=$('#goccwrap');
+    if(w)w.style.display=e.target.value==='Convidado'?'block':'none';
+  }
+});
+
+document.addEventListener('click',function(e){
+  var b=e.target.closest('[data-a]');if(!b)return;
+  var a=b.dataset.a,id=b.dataset.id,v=b.dataset.v,idx=b.dataset.idx!=null?+b.dataset.idx:-1;
+  if(a==='bg'){if(e.target===b)modal('');return}
+  if(a==='ldn'||a==='gkindchg')return;
+  if(a==='cm')modal('');
+  else if(a==='prole'){pickRole=v;render()}
+  else if(a==='srole'){D.role=v;save();render()}
+  else if(a==='tribe'){
+    var n=($('#ld')||{}).value;
+    load(v);
+    D.role=pickRole;
+    if(n&&n.trim()){D.leader=n.trim()}
+    save();
+    ls(STORE_PRE+'mode','tribe');
+    ls(STORE_PRE+'tribe',v);
+    mode='tribe';
+    tab='a';
+    ym=iso(new Date()).slice(0,7);
+    render();
+  }
+  else if(a==='opencoord'){
+    mode='coord';
+    coordSubTribe=null;
+    ls(STORE_PRE+'mode','coord');
+    render();
+  }
+  else if(a==='coordtribe'){
+    coordSubTribe=v;
+    render();
+    window.scrollTo(0,0);
+  }
+  else if(a==='coordback'){
+    coordSubTribe=null;
+    render();
+    window.scrollTo(0,0);
+  }
+  else if(a==='openimpcoord'){openImpCoordModal()}
+  else if(a==='doimpcoord'){
+    var raw=$('#coordtxt')?$('#coordtxt').value:'';
+    var payload=parseCoordImport(raw);
+    if(!payload){toast('Código [NI5:...] não encontrado. Peça ao líder para usar "Enviar ao Coordenador".');return}
+    saveCoordReport(payload);
+    ym=payload.ym;
+    coordSubTribe=null;
+    modal('');
+    render();
+    toast('Relatório da Tribo '+payload.t+' ('+mlabel(payload.ym)+') importado!');
+  }
+  else if(a==='delcoord'){
+    if(b.dataset.c!=='1'){b.dataset.c='1';b.textContent='Toque de novo para confirmar';return}
+    try{localStorage.removeItem(coordKey(ym,v))}catch(err){}
+    coordSubTribe=null;
+    render();
+    toast('Relatório importado removido');
+  }
+  else if(a==='copycoord'){copyTxt(buildNationSummaryText(),'Resumo Geral da Nação copiado!')}
+  else if(a==='sendcoord'){openSendCoordModal()}
+  else if(a==='sendcoordwa'){
+    var msg=buildCoordMessage();
+    modal('');
+    if(navigator.share){
+      navigator.share({text:msg}).catch(function(){
+        window.open('https://wa.me/?text='+encodeURIComponent(msg),'_blank');
+      });
+    } else {
+      window.open('https://wa.me/?text='+encodeURIComponent(msg),'_blank');
+    }
+  }
+  else if(a==='copycoordmsg'){
+    modal('');
+    copyTxt(buildCoordMessage(),'Relatório para o Coordenador copiado!');
+  }
+  else if(a==='switch'){
+    mode='pick';
+    tribe=null;
+    coordSubTribe=null;
+    ls(STORE_PRE+'mode','pick');
+    ls(STORE_PRE+'tribe','');
+    render();
+  }
+  else if(a==='tab'){tab=v;render()}
+  else if(a==='flt'){flt=v;render()}
+  else if(a==='mp'||a==='mn'){var p=ym.split('-'),d=new Date(+p[0],+p[1]-1+(a==='mn'?1:-1),1);ym=iso(d).slice(0,7);render()}
+  else if(a==='newguest')openNewGuest();
+  else if(a==='snewguest'){
+    var gn=$('#gn').value.trim();
+    if(!gn){toast('Digite o nome da pessoa');return}
+    var kind=$('#gkind').value;
+    var occ=kind==='Convidado'?$('#gocc').value:'';
+    var r=readFormRec();
+    if(!r.d){toast('Informe a data do atendimento');return}
+    var cid=uid('c');
+    D.c.push({id:cid,ym:ym,n:gn,g:$('#gg').value,kind:kind,occ:occ});
+    D.a[ym+'|'+cid]=[r];
+    save();
+    modal('');
+    render();
+    toast(kind+' salvo em '+mlabel()+'!');
+  }
+  else if(a==='promote'){
+    var c=D.c.find(function(x){return x.id===id});
+    if(!c)return;
+    var newId=uid('y');
+    D.y.push({id:newId,n:c.n,g:c.g,addedYm:ym,removedYm:null});
+    var keyOld=ym+'|'+id,keyNew=ym+'|'+newId;
+    if(D.a[keyOld]){D.a[keyNew]=D.a[keyOld];delete D.a[keyOld]}
+    D.c=D.c.filter(function(x){return x.id!==id});
+    save();
+    modal('');
+    render();
+    toast(c.n+' passou para a Base Forte!');
+  }
+  else if(a==='dlg'){
+    if(b.dataset.c!=='1'){b.dataset.c='1';b.textContent='Confirmar?';return}
+    D.c=D.c.filter(function(x){return x.id!==id});
+    delete D.a[ym+'|'+id];
+    save();modal('');render();toast('Registro excluído');
+  }
+  else if(a==='at')openHistory(id);
+  else if(a==='backhist'){var l=recs(id);if(l.length)openHistory(id);else modal('')}
+  else if(a==='newat')openAtForm(id,-1);
+  else if(a==='edat')openAtForm(id,idx);
+  else if(a==='sat'){
+    var r=readFormRec();
+    if(!r.d){toast('Informe a data do atendimento');return}
+    var key=ym+'|'+id,list=recs(id);
+    if(idx>=0&&list[idx]){r.aid=list[idx].aid||aid();list[idx]=r}
+    else{list.push(r)}
+    D.a[key]=list;
+    save();
+    openHistory(id);
+    render();
+    toast('Atendimento salvo!');
+  }
+  else if(a==='dlat'){
+    if(b.dataset.c!=='1'){b.dataset.c='1';b.textContent='Confirmar?';return}
+    var key=ym+'|'+id,list=recs(id);
+    list.splice(idx,1);
+    if(list.length)D.a[key]=list; else delete D.a[key];
+    save();
+    render();
+    if(list.length)openHistory(id); else modal('');
+    toast('Atendimento excluído');
+  }
+  else if(a==='cpyone'){
+    var list=recs(id);
+    if(list[idx])copyTxt(singleReport(id,list[idx],idx),'Atendimento copiado!');
+  }
+  else if(a==='cpyform'){
+    var list=recs(id),numIdx=idx>=0?idx:list.length;
+    copyTxt(singleReport(id,readFormRec(),numIdx),'Atendimento copiado!');
+  }
+  else if(a==='shyform'){
+    var list=recs(id),numIdx=idx>=0?idx:list.length;
+    var tx=singleReport(id,readFormRec(),numIdx);
+    if(navigator.share)navigator.share({text:tx}).catch(function(){});else copyTxt(tx,'Atendimento copiado!');
+  }
+  else if(a==='cpyall'){copyTxt(youthAllReport(id),'Atendimentos copiados!')}
+  else if(a==='shyall'){
+    var tx=youthAllReport(id);
+    if(navigator.share)navigator.share({text:tx}).catch(function(){});else copyTxt(tx,'Atendimentos copiados!');
+  }
+  else if(a==='impguestwa'){openPasteGuestWA()}
+  else if(a==='doimpguestwa'){
+    var raw=$('#gwatext')?$('#gwatext').value:'';
+    var items=parseWA(raw);
+    var meta=parseGuestMeta(raw);
+    if(!items.length&&!meta.n){toast('Não encontrei dados de atendimento nesse texto');return}
+    var gname=meta.n||'Convidado sem nome';
+    var existing=D.c.find(function(c){return c.ym===ym&&c.n.toLowerCase()===gname.toLowerCase()});
+    var cid;
+    if(existing){
+      cid=existing.id;
+    } else {
+      cid=uid('c');
+      D.c.push({id:cid,ym:ym,n:gname,g:meta.g,kind:meta.kind,occ:meta.occ});
+    }
+    var key=ym+'|'+cid,list=recs(cid);
+    items.forEach(function(it){list.push(it)});
+    if(list.length)D.a[key]=list;
+    save();
+    render();
+    openHistory(cid);
+    toast(meta.kind+' "'+gname+'" encaixado em '+mlabel()+'!');
+  }
+  else if(a==='impwa'){openPasteWA(id)}
+  else if(a==='doimpwa'){
+    var raw=$('#watext')?$('#watext').value:'';
+    var items=parseWA(raw);
+    if(!items.length){toast('Não encontrei dados de atendimento nesse texto');return}
+    var key=ym+'|'+id,list=recs(id);
+    items.forEach(function(it){list.push(it)});
+    D.a[key]=list;
+    save();
+    render();
+    openHistory(id);
+    toast(items.length===1?'Atendimento encaixado!':items.length+' atendimentos encaixados!');
+  }
+  else if(a==='addy'){
+    var nm=$('#nn').value.trim();if(!nm){toast('Digite o nome do jovem');return}
+    D.y.push({id:uid('y'),n:nm,g:$('#ng').value,addedYm:ym,removedYm:null});
+    save();render();toast('Jovem adicionado na Base Forte');var i=$('#nn');if(i)i.focus();
+  }
+  else if(a==='edy')openY(id);
+  else if(a==='sey'){
+    var n2=$('#en').value.trim();if(!n2){toast('Informe o nome');return}
+    var y=D.y.find(function(x){return x.id===id});y.n=n2;y.g=$('#eg').value;save();modal('');render();
+  }
+  else if(a==='dly'){
+    if(b.dataset.c!=='1'){b.dataset.c='1';b.textContent='Toque de novo para confirmar';return}
+    var y=D.y.find(function(x){return x.id===id});
+    var hasPast=Object.keys(D.a).some(function(k){var p=k.split('|');return p[1]===id&&p[0]<ym});
+    if(hasPast&&y){
+      y.removedYm=ym;
+      delete D.a[ym+'|'+id];
+      toast('Removido a partir de '+mlabel()+' (histórico mantido)');
+    } else {
+      D.y=D.y.filter(function(x){return x.id!==id});
+      Object.keys(D.a).forEach(function(k){if(k.split('|')[1]===id)delete D.a[k]});
+      toast('Jovem removido');
+    }
+    save();modal('');render();
+  }
+  else if(a==='copy'){
+    if(!D.y.length&&!guestsForMonth(ym).length){toast('Nenhum atendimento para copiar');return}
+    copyTxt(report(),'Atendimentos copiados!');
+  }
+  else if(a==='bkwa'){
+    var bjson=JSON.stringify({t:tribe,role:D.role,leader:D.leader,y:D.y,c:D.c,a:D.a});
+    var bmsg='*BACKUP TRIBO '+tribe.toUpperCase()+' — NAÇÃO INVENCÍVEL*\n📅 Salvo em '+br(iso(new Date()))+'\n(Guarde esta mensagem. Para restaurar em outro celular, copie tudo e cole em Base Forte → Restaurar)\n\n'+bjson;
+    if(navigator.share){
+      navigator.share({text:bmsg}).catch(function(){
+        window.open('https://wa.me/?text='+encodeURIComponent(bmsg),'_blank');
+      });
+    } else {
+      window.open('https://wa.me/?text='+encodeURIComponent(bmsg),'_blank');
+    }
+  }
+  else if(a==='bk')copyTxt(JSON.stringify({t:tribe,role:D.role,leader:D.leader,y:D.y,c:D.c,a:D.a}),'Backup copiado!');
+  else if(a==='rs')modal('<h2>Restaurar backup</h2><label>Cole a mensagem ou o código do backup</label><textarea id="rt" style="min-height:140px" placeholder="Cole aqui a mensagem de backup do WhatsApp ou o código..."></textarea><div class="two"><button class="btn2" data-a="cm">Cancelar</button><button class="btn" data-a="drs">Importar</button></div>');
+  else if(a==='drs'){
+    try{
+      var rawBk=$('#rt').value.trim();
+      var jStart=rawBk.indexOf('{'),jEnd=rawBk.lastIndexOf('}');
+      if(jStart===-1||jEnd===-1)throw 0;
+      var o=JSON.parse(rawBk.slice(jStart,jEnd+1));
+      if(!Array.isArray(o.y)||typeof o.a!=='object')throw 0;
+      D={leader:o.leader||'',role:o.role||'Líder',y:o.y,c:Array.isArray(o.c)?o.c:[],a:o.a};
+      save();load(tribe);modal('');render();toast('Backup restaurado com sucesso!');
+    }catch(x){toast('Código de backup inválido')}
+  }
+});
+
+document.addEventListener('input',function(e){if(e.target.id==='ldn'&&D){D.leader=e.target.value.trim();save()}});
+document.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.id==='nn'){var b=document.querySelector('[data-a="addy"]');if(b)b.click()}});
+
+var SEED={"leader": "Jozeladio Carneiro", "role": "Líder", "y": [{"id": "m1", "n": "Alexandre", "g": "M", "addedYm": "2026-11", "removedYm": null}, {"id": "m2", "n": "André", "g": "M", "addedYm": "2026-11", "removedYm": null}, {"id": "m3", "n": "Douglas", "g": "M", "addedYm": "2026-11", "removedYm": null}, {"id": "m4", "n": "Guilherme", "g": "M", "addedYm": "2026-11", "removedYm": null}, {"id": "m5", "n": "Gustavo", "g": "M", "addedYm": "2026-11", "removedYm": null}, {"id": "m6", "n": "Lucas", "g": "M", "addedYm": "2026-11", "removedYm": null}, {"id": "m7", "n": "Matheus", "g": "M", "addedYm": "2026-11", "removedYm": null}, {"id": "m8", "n": "Ian", "g": "M", "addedYm": "2026-11", "removedYm": null}, {"id": "m9", "n": "Diogo", "g": "M", "addedYm": "2026-11", "removedYm": null}, {"id": "m10", "n": "Vanessa", "g": "F", "addedYm": "2026-11", "removedYm": null}, {"id": "m11", "n": "Vitória", "g": "F", "addedYm": "2026-11", "removedYm": null}, {"id": "m12", "n": "Daniela", "g": "F", "addedYm": "2026-11", "removedYm": null}, {"id": "m13", "n": "Flávia", "g": "F", "addedYm": "2026-11", "removedYm": null}], "c": [{"id": "c1", "ym": "2026-11", "n": "Rafael Mendes", "g": "M", "kind": "Convidado", "occ": "Encontro Jovem"}, {"id": "c2", "ym": "2026-11", "n": "Bruno Oliveira", "g": "M", "kind": "Convidado", "occ": "Algo a +"}, {"id": "c3", "ym": "2026-11", "n": "Caio Ferreira", "g": "M", "kind": "Convidado", "occ": "Domingo"}, {"id": "c4", "ym": "2026-11", "n": "Thiago Rocha", "g": "M", "kind": "Evangelização", "occ": ""}, {"id": "c5", "ym": "2026-11", "n": "Felipe Santos", "g": "M", "kind": "Evangelização", "occ": ""}, {"id": "c6", "ym": "2026-11", "n": "Camila Souza", "g": "F", "kind": "Convidado", "occ": "Encontro Jovem"}, {"id": "c7", "ym": "2026-11", "n": "Juliana Lima", "g": "F", "kind": "Convidado", "occ": "Vigília"}, {"id": "c8", "ym": "2026-11", "n": "Beatriz Costa", "g": "F", "kind": "Convidado", "occ": "Evento"}, {"id": "c9", "ym": "2026-11", "n": "Larissa Alves", "g": "F", "kind": "Evangelização", "occ": ""}, {"id": "c10", "ym": "2026-11", "n": "Mariana Dias", "g": "F", "kind": "Evangelização", "occ": ""}], "a": {"2026-11|m1": [{"aid": "s1", "by": "Líder: Jozeladio Carneiro", "d": "2026-11-03", "o": "Conversa tranquila e aberta. Demonstrou vontade de ser mais constante nas reuniões e nos compromissos com a tribo.", "p": "Ler Neemias 1 e escrever uma oração de 5 linhas, no estilo de Neemias: reconhecer quem Deus é e pedir direção antes de agir.", "fb": "Sugeriu fazer um torneio relâmpago de futebol antes do Encontro Jovem para atrair novos amigos.", "gosta": "Projeto Esportes (futebol e vôlei) e a convivência com a galera da tribo.", "e": "2026-12-05", "nx": "2026-12-12"}], "2026-11|m2": [{"aid": "s2", "by": "Líder: Jozeladio Carneiro", "d": "2026-11-05", "o": "Bom diálogo. Mostrou coração disposto a ouvir e a aprender; vale acompanhar de perto e incentivar sua participação.", "p": "Ler Neemias 2 e anotar uma coisa que precisa ser reconstruída na sua vida. Escolher o primeiro passo e começar.", "fb": "Deu a ideia de montar um espaço de fotos criativas na entrada do Encontro Jovem para postar nas redes.", "gosta": "Projeto Mídia (fotografia, filmagem e edição de vídeos curtos).", "e": "2026-12-12", "nx": "2026-12-19"}], "2026-11|m3": [{"aid": "s3", "by": "Líder: Jozeladio Carneiro", "d": "2026-11-07", "o": "Atendimento positivo. Está firme e animado, com boa disposição para servir junto com a tribo.", "p": "Ler Neemias 4 e escrever que oposição ou desânimo enfrenta hoje. Orar sobre isso e continuar firme na obra.", "fb": "Sugeriu fazer um almoço de domingo temático por tribos para integrar os jovens mais novos.", "gosta": "Uniforça e organização de eventos da FJU.", "e": "2026-12-05", "nx": "2026-12-12"}], "2026-11|m4": [{"aid": "s4", "by": "Líder: Jozeladio Carneiro", "d": "2026-11-08", "o": "Conversamos com sinceridade sobre os desafios da rotina. Saiu encorajado e com ânimo para seguir.", "p": "Ler Neemias 8 e compartilhar com a tribo um versículo que mais marcou, falando sobre a alegria do Senhor como força.", "fb": "Achou legal ter uma gincana bíblica rápida no Encontro Jovem para deixar a tarde mais dinâmica.", "gosta": "Projeto Cultura (música, teatro e apresentações).", "e": "2026-12-12", "nx": "2026-12-19"}], "2026-11|m5": [{"aid": "s5", "by": "Líder: Jozeladio Carneiro", "d": "2026-11-10", "o": "Boa conversa. Demonstra maturidade e vontade de crescer na fé e na responsabilidade.", "p": "Ler Neemias 6 e identificar uma distração que o tira do foco. Definir uma atitude concreta para não descer do muro.", "fb": "Sugeriu gravar vídeos curtos de convite com os próprios jovens da tribo para o Encontro Jovem.", "gosta": "Mídia, cobertura de eventos com fotos e vídeos e Projeto Esportes.", "e": "2026-12-05", "nx": "2026-12-12"}], "2026-11|m6": [{"aid": "s6", "by": "Líder: Jozeladio Carneiro", "d": "2026-11-12", "o": "Atendimento tranquilo. Mostrou gratidão pela tribo e abertura para receber direcionamento.", "p": "Ler Neemias 3 e descobrir qual é a sua parte no muro: um serviço concreto que fará na tribo neste mês.", "fb": "Deu a ideia de cada jovem trazer um prato simples no almoço de domingo para fortalecer a comunhão.", "gosta": "Projeto Arcanjos e evangelização nos bairros.", "e": "2026-12-12", "nx": "2026-12-19"}], "2026-11|m7": [{"aid": "s7", "by": "Líder: Jozeladio Carneiro", "d": "2026-11-14", "o": "Conversa leve e produtiva. Precisa de incentivo para ser constante; tem boa receptividade.", "p": "Ler Neemias 5 e refletir sobre integridade. Escrever um compromisso pessoal de agir com honestidade e cuidar do outro.", "fb": "Sugeriu um campeonato de basquete ou futsal no sábado antes do Encontro Jovem.", "gosta": "Projeto Esportes e treinos em equipe.", "e": "2026-12-05", "nx": "2026-12-12"}], "2026-11|m8": [{"aid": "s8", "by": "Líder: Jozeladio Carneiro", "d": "2026-11-15", "o": "Bom atendimento. Está engajado e demonstrou desejo de se envolver mais nas atividades.", "p": "Ler Neemias 9 e escrever 3 motivos de gratidão a Deus, lembrando o que Ele já fez na sua vida.", "fb": "Comentou que gostaria de uma oficina rápida de edição de vídeo pelo celular para ajudar na divulgação.", "gosta": "Mídia, fotos, vídeos e tecnologia nos projetos da FJU.", "e": "2026-12-12", "nx": "2026-12-19"}], "2026-11|m9": [{"aid": "s9", "by": "Líder: Jozeladio Carneiro", "d": "2026-11-17", "o": "Conversa sincera. Reconhece pontos a melhorar e se mostrou disposto a dar passos novos.", "p": "Ler Neemias 13 e escolher um hábito para corrigir ou fortalecer, buscando constância até o fim do mês.", "fb": "Sugeriu um momento de bate-papo aberto no almoço de domingo sobre profissão e futuro.", "gosta": "Projeto Universitários, Esportes e reuniões de fé.", "e": "2026-12-05", "nx": "2026-12-12"}], "2026-11|m10": [{"aid": "s10", "by": "Líder: Jozeladio Carneiro", "d": "2026-11-19", "o": "Atendimento muito bom. Demonstra sensibilidade espiritual e vontade de amadurecer.", "p": "Ler Neemias 1 e 2 e fazer uma oração diária de 5 minutos durante a semana, como Neemias antes de agir.", "fb": "Sugeriu preparar uma recepção especial com música e cartões de boas-vindas no Encontro Jovem.", "gosta": "Projeto Cultura (dança e coral) e Projeto Help.", "e": "2026-12-12", "nx": "2026-12-19"}], "2026-11|m11": [{"aid": "s11", "by": "Líder: Jozeladio Carneiro", "d": "2026-11-21", "o": "Conversa positiva. Está animada e aberta a ser orientada; vale seguir encorajando.", "p": "Ler Neemias 2 e escrever um sonho ou visão para este ano. Compartilhar com a líder ou a tribo.", "fb": "Deu a ideia de fazer um painel de fotos dos melhores momentos da tribo no almoço de domingo.", "gosta": "Mídia (fotos e vídeos para redes sociais) e Projeto Cultura.", "e": "2026-12-05", "nx": "2026-12-12"}], "2026-11|m12": [{"aid": "s12", "by": "Líder: Jozeladio Carneiro", "d": "2026-11-24", "o": "Bom diálogo. Falou com sinceridade e saiu fortalecida, com vontade de continuar firme.", "p": "Ler Neemias 8 e dedicar 10 minutos por dia à leitura da Palavra, registrando o que entendeu.", "fb": "Sugeriu uma apresentação teatral curta no Encontro Jovem sobre superação e fé.", "gosta": "Artes, teatro, Cultura e Projeto Help.", "e": "2026-12-12", "nx": "2026-12-19"}], "2026-11|m13": [{"aid": "s13", "by": "Líder: Jozeladio Carneiro", "d": "2026-11-26", "o": "Atendimento tranquilo e acolhedor. Mostrou disposição para servir e aprender com a tribo.", "p": "Ler Neemias 12 e escrever uma ação de gratidão e adoração, e convidar um amigo para o próximo encontro.", "fb": "Achou ótimo organizar uma escala de sobremesas para o almoço de domingo ficar ainda mais acolhedor.", "gosta": "Projeto Help, Uniforça e fotos dos encontros da FJU.", "e": "2026-12-05", "nx": "2026-12-12"}], "2026-11|c1": [{"aid": "sc1", "by": "Líder: Jozeladio Carneiro", "d": "2026-11-08", "o": "Guerra: Passa por crises fortes de ansiedade, insônia e pressão por não saber qual rumo tomar na vida profissional. Precisa de paz interior, direção de Deus e amizades saudáveis.", "p": "Propósito de ficar com Deus: separar 10 minutos antes de dormir durante 7 dias para orar entregando a ansiedade, ler Filipenses 4:6-7 e Isaías 41:10, e retornar no próximo Encontro Jovem.", "fb": "Gostou muito da recepção e disse que se sentiu ouvido sem julgamentos.", "gosta": "Esportes (futebol) e a energia positiva do Encontro Jovem.", "e": "2026-11-15", "nx": "2026-11-22"}], "2026-11|c2": [{"aid": "sc2", "by": "Líder: Jozeladio Carneiro", "d": "2026-11-14", "o": "Guerra: Conflitos constantes dentro de casa com os pais e sentimento de revolta e incompreensão. Precisa de equilíbrio emocional, perdão e fortalecimento espiritual.", "p": "Propósito de ficar com Deus: fazer 7 dias de oração pela família, ler Provérbios 15:1 e Salmos 91 todos os dias, e vir ao próximo Algo a + para buscar forças em Deus.", "fb": "Comentou que a palavra falou direto com a situação que vive em casa.", "gosta": "Mídia, vídeos de testemunhos e convivência com jovens.", "e": "2026-11-21", "nx": "2026-11-28"}], "2026-11|c3": [{"aid": "sc3", "by": "Líder: Jozeladio Carneiro", "d": "2026-11-22", "o": "Guerra: Luta contra más influências e vazio interior nos fins de semana; sente que tenta mudar sozinho e sempre recai. Precisa de um encontro real com Deus e novo círculo de amizades.", "p": "Propósito de ficar com Deus: participar dos próximos 3 encontros seguidos, cortar companhias que o derrubam e meditar diariamente em Salmos 23 e 2 Coríntios 5:17.", "fb": "Disse que o almoço de domingo fez ele se sentir parte de uma família.", "gosta": "Esportes e momentos de comunhão no domingo.", "e": "2026-11-29", "nx": "2026-12-06"}], "2026-11|c4": [{"aid": "sc4", "by": "Líder: Jozeladio Carneiro", "d": "2026-11-11", "o": "Guerra: Desempregado há meses, desanimado e com pensamentos de desistir dos sonhos. Precisa de ânimo renovado, fé ativa e apoio espiritual para vencer o desânimo.", "p": "Propósito de ficar com Deus: fazer uma oração sincera todas as manhãs pedindo direção, ler Josué 1:9 e Jeremias 29:11 durante a semana e comparecer ao Encontro Jovem de sábado.", "fb": "Ficou surpreso por alguém parar na rua para ouvir a história dele com atenção.", "gosta": "Se interessou pelo Projeto Esportes e pelas ações sociais da FJU.", "e": "2026-11-18", "nx": "2026-11-25"}], "2026-11|c5": [{"aid": "sc5", "by": "Líder: Jozeladio Carneiro", "d": "2026-11-20", "o": "Guerra: Solidão intensa e vício em jogos e celular de madrugada, o que tem atrapalhado os estudos e o sono. Precisa de disciplina, propósito de vida e presença de Deus.", "p": "Propósito de ficar com Deus: desligar o celular 30 minutos antes de dormir para orar e ler Mateus 11:28 e 1 Pedro 5:7 por 7 dias, e visitar a FJU no sábado.", "fb": "Pediu para manter contato pelo WhatsApp para lembrar do dia do encontro.", "gosta": "Curtiu saber que existe o Projeto Mídia (edição de vídeos e fotos).", "e": "2026-11-27", "nx": "2026-12-05"}], "2026-11|c6": [{"aid": "sc6", "by": "Líder: Jozeladio Carneiro", "d": "2026-11-08", "o": "Guerra: Baixa autoestima, comparações constantes nas redes sociais e tristeza frequente. Precisa descobrir seu valor em Deus e vencer a insegurança.", "p": "Propósito de ficar com Deus: fazer 7 dias de devocional lendo Salmos 139:14 e Isaías 43:1-4, agradecendo a Deus por quem ela é, e voltar no próximo Encontro Jovem.", "fb": "Amou o clima acolhedor e sugeriu mais momentos de música ao vivo no encontro.", "gosta": "Projeto Cultura (música e dança) e fotos com as amigas.", "e": "2026-11-15", "nx": "2026-11-22"}], "2026-11|c7": [{"aid": "sc7", "by": "Líder: Jozeladio Carneiro", "d": "2026-11-15", "o": "Guerra: Carrega mágoas antigas de um relacionamento frustrado e dificuldade em confiar nas pessoas. Precisa de cura interior, libertação da mágoa e renovo espiritual.", "p": "Propósito de ficar com Deus: entregar a mágoa em oração todos os dias durante a semana, ler Salmos 34:18 e Isaías 43:18-19, e participar do próximo encontro para fortalecer a fé.", "fb": "Disse que a Vigília trouxe uma paz que ela não sentia há muito tempo.", "gosta": "Projeto Help e reuniões de busca a Deus.", "e": "2026-11-22", "nx": "2026-11-29"}], "2026-11|c8": [{"aid": "sc8", "by": "Líder: Jozeladio Carneiro", "d": "2026-11-23", "o": "Guerra: Medo constante do futuro, cobrança excessiva nos estudos e sensação de estar sobrecarregada. Precisa aprender a descansar em Deus e organizar a mente na fé.", "p": "Propósito de ficar com Deus: começar o dia com 5 minutos de oração entregando os planos a Deus, ler Provérbios 3:5-6 e João 14:27, e vir ao próximo Encontro Jovem.", "fb": "Gostou muito da organização do evento e quer conhecer os projetos da FJU.", "gosta": "Projeto Universitários, Mídia (fotos) e Cultura.", "e": "2026-11-30", "nx": "2026-12-07"}], "2026-11|c9": [{"aid": "sc9", "by": "Líder: Jozeladio Carneiro", "d": "2026-11-12", "o": "Guerra: Passando por momentos de angústia, choro escondido e sentimento de vazio mesmo cercada de pessoas. Precisa de acolhimento, esperança e presença do Espírito Santo.", "p": "Propósito de ficar com Deus: orar abrindo o coração a Deus todos os dias antes de dormir, ler Salmos 40:1-3 e Mateus 11:28-30, e aceitar o convite para conhecer o Encontro Jovem.", "fb": "Agradeceu muito pela oração feita na evangelização e disse que se sentiu mais leve.", "gosta": "Se identificou muito com o Projeto Help (apoio emocional).", "e": "2026-11-19", "nx": "2026-11-26"}], "2026-11|c10": [{"aid": "sc10", "by": "Líder: Jozeladio Carneiro", "d": "2026-11-25", "o": "Guerra: Desânimo espiritual, afastou-se da fé há algum tempo e sente culpa para voltar. Precisa entender o amor de Deus e dar um recomeço sem medo.", "p": "Propósito de ficar com Deus: fazer um propósito de recomeço lendo Lucas 15:11-24 e Romanos 8:1, orar pedindo renovo e participar do próximo Encontro Jovem da tribo.", "fb": "Ficou emocionada com o convite e confirmou que quer recomeçar na fé.", "gosta": "Cultura, teatro e convivência saudável com jovens cristãos.", "e": "2026-12-02", "nx": "2026-12-09"}]}};
+
+(function(){
+  ym=iso(new Date()).slice(0,7);
+  if(!ls(STORE_PRE+'d_Manassés')){ls(STORE_PRE+'d_Manassés',JSON.stringify(SEED))}
+  if(!ls(STORE_PRE+'init')){ls(STORE_PRE+'init','1');ls(STORE_PRE+'mode','tribe');ls(STORE_PRE+'tribe','Manassés')}
+  var savedMode=ls(STORE_PRE+'mode');
+  var savedTribe=ls(STORE_PRE+'tribe');
+  if(savedMode==='coord'){
+    mode='coord';
+  } else if(savedTribe&&TR.indexOf(savedTribe)!==-1){
+    mode='tribe';
+    load(savedTribe);
+  } else {
+    mode='pick';
+    tribe=null;
+  }
+  render();
+})();
+</script>
+</body>
+</html>
