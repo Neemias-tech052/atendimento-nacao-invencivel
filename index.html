@@ -32,9 +32,18 @@ input,select,textarea{font-family:inherit;font-size:16px;color:var(--tx);backgro
 input:focus,select:focus,textarea:focus{border-color:var(--ac)}
 textarea{resize:vertical;min-height:76px}
 label{display:block;font-size:.74rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--tx2);margin:12px 0 6px}
+.card.month-card{background:linear-gradient(135deg,#991b1b,#7f1d1d);border-color:rgba(248,113,113,.55);color:#ffffff}
+.card.month-card .ic{background:rgba(15,23,42,.42);border-color:rgba(255,255,255,.25);color:#ffffff}
+.card.month-card .prog{color:#fecaca}
+.card.month-card .prog b{color:#ffffff}
+.card.month-card .track{background:rgba(15,23,42,.45)}
+.card.month-card .fill{background:linear-gradient(90deg,#f87171,#facc15)}
+.card.month-card .guest-bar{background:rgba(15,23,42,.42);border-color:rgba(250,204,21,.5);color:#fef08a}
+.card.month-card .note{color:#fecaca !important}
 .card{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:16px;margin-bottom:14px;box-shadow:0 8px 24px rgba(0,0,0,.35)}
 .head{display:flex;align-items:center;gap:12px;padding:6px 2px 14px}
-.badge{width:44px;height:44px;border-radius:13px;background:var(--acs);border:1px solid rgba(59,130,246,.45);color:var(--ac);display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
+.badge{width:52px;height:52px;border-radius:14px;background:var(--acs);border:1px solid rgba(59,130,246,.45);color:var(--ac);display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;overflow:hidden;box-shadow:0 4px 12px rgba(0,0,0,.4)}
+.badge img{width:100%;height:100%;object-fit:cover;display:block}
 .badge.coord-b{background:rgba(16,185,129,.16);border-color:rgba(16,185,129,.45);color:var(--em)}
 .head h1{font-size:1.12rem;line-height:1.2}
 .head p{font-size:.75rem;color:var(--ac);font-weight:700;text-transform:uppercase;letter-spacing:.05em;margin-top:2px}
@@ -56,7 +65,7 @@ label{display:block;font-size:.74rem;font-weight:700;letter-spacing:.06em;text-t
 .tribe.coord-entry small{display:block;font-size:.76rem;font-weight:500;color:#a7f3d0;margin-top:2px}
 .tabs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px;background:var(--card);border:1px solid var(--bd);padding:5px;border-radius:14px;margin-bottom:14px}
 .tab{background:transparent;color:var(--tx2);font-weight:600;font-size:.84rem;padding:10px 6px;border-radius:10px;white-space:nowrap}
-.tab.on{background:var(--hov);color:var(--tx);box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.tab.on{background:linear-gradient(135deg,#dc2626,#b91c1c);color:#ffffff;box-shadow:0 4px 12px rgba(220,38,38,.4)}
 .role-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .role-btn{background:var(--inp);border:1px solid var(--bd);color:var(--tx2);font-weight:700;font-size:.88rem;padding:11px;border-radius:10px}
 .role-btn.on{background:var(--acs);border-color:var(--ac);color:var(--tx)}
@@ -406,7 +415,7 @@ function renderDashboardHTML(dataObj,targetYm,tribeName,isReadOnly){
   var st=calcStats(dataObj,targetYm);
   var note=positiveNoteForTribe(st,tribeName);
 
-  var h='<div class="card"><div class="mnav"><button class="ic" data-a="mp" aria-label="Mês anterior">‹</button><b>'+mlabel(targetYm)+'</b><button class="ic" data-a="mn" aria-label="Próximo mês">›</button></div><p class="note" style="text-align:center;margin:8px 0 0">Resumo visual da Tribo '+esc(tribeName)+'</p></div>';
+  var h='<div class="card month-card"><div class="mnav"><button class="ic" data-a="mp" aria-label="Mês anterior">‹</button><b>'+mlabel(targetYm)+'</b><button class="ic" data-a="mn" aria-label="Próximo mês">›</button></div><p class="note" style="text-align:center;margin:8px 0 0">Resumo visual da Tribo '+esc(tribeName)+'</p></div>';
 
   // Observação Positiva
   h+='<div class="insight-box'+(note.warn?' warn':'')+'"><div class="insight-head">'+note.title+'</div><div class="insight-text">'+note.text+'</div></div>';
@@ -570,12 +579,12 @@ function render(){
 
 function head(){
   var sub='Nação Invencível'+(D.leader?' • '+esc(D.role||'Líder')+': '+esc(D.leader):' • '+esc(D.role||'Líder'));
-  return '<div class="head"><div class="badge">🛡</div><div class="grow"><h1>Tribo '+esc(tribe)+'</h1><p>'+sub+'</p><p class="coord">'+COORD+'</p></div><button class="btn2" data-a="switch">Trocar</button></div>';
+  return '<div class="head"><div class="badge"><img src="icon-192.png?v=2" alt="Nação Invencível" onerror="this.parentNode.textContent='🛡'"></div><div class="grow"><h1>Tribo '+esc(tribe)+'</h1><p>'+sub+'</p><p class="coord">'+COORD+'</p></div><button class="btn2" data-a="switch">Trocar</button></div>';
 }
 
 function pick(){
-  var h='<div class="head"><div class="badge">🛡</div><div class="grow"><h1>Central de Atendimentos</h1><p>Nação Invencível</p><p class="coord">'+COORD+'</p></div></div>';
-  h+='<div class="card"><label style="margin-top:0">Você é</label><div class="role-grid"><button class="role-btn'+(pickRole==='Líder'?' on':'')+'" data-a="prole" data-v="Líder">Líder</button><button class="role-btn'+(pickRole==='Auxiliar'?' on':'')+'" data-a="prole" data-v="Auxiliar">Auxiliar</button></div><label>Seu nome</label><input id="ld" placeholder="Ex: João" autocomplete="name"><label>Escolha a sua tribo</label><div class="tribes">';
+  var h='<div class="head"><div class="badge"><img src="icon-192.png?v=2" alt="Nação Invencível" onerror="this.parentNode.textContent='🛡'"></div><div class="grow"><h1>Central de Atendimentos</h1><p>Nação Invencível</p><p class="coord">'+COORD+'</p></div></div>';
+  h+='<div class="card"><label style="margin-top:0">Escolha a sua tribo</label><div class="tribes">';
   TR.forEach(function(t){h+='<button class="tribe" data-a="tribe" data-v="'+t+'"><span>'+t+'</span><span>›</span></button>'});
   h+='</div><label style="margin-top:18px">Acesso da Coordenação</label><button class="tribe coord-entry" data-a="opencoord"><div><span>📊 Painel da Nação (Coordenador)</span><small>Resumo geral de todas as tribos + colar relatórios dos líderes</small></div><span>›</span></button><p class="note" style="margin-top:14px">Os dados de cada tribo ficam salvos somente neste aparelho.</p></div>';
   return h;
@@ -584,8 +593,7 @@ function pick(){
 function att(){
   var all=basePplForMonth(ym),nd=all.filter(function(p){return recs(p.id).length>0}).length,tot=all.length,pc=tot?Math.round(nd/tot*100):0;
   var guests=guestsForMonth(ym);
-  var h='<div class="card"><div class="mnav"><button class="ic" data-a="mp" aria-label="Mês anterior">‹</button><b>'+mlabel()+'</b><button class="ic" data-a="mn" aria-label="Próximo mês">›</button></div><div class="prog"><span>Base Forte: <b>'+nd+' de '+tot+'</b></span><span>'+pc+'%</span></div><div class="track"><div class="fill" style="width:'+pc+'%"></div></div><div class="guest-bar"><span>⭐ Convidados / Evangelização no mês</span><b>'+guests.length+'</b></div></div>';
-  h+='<button class="btn-yel" data-a="newguest">+ Atender Convidado / Evangelização</button>';
+  var h='<div class="card month-card"><div class="mnav"><button class="ic" data-a="mp" aria-label="Mês anterior">‹</button><b>'+mlabel()+'</b><button class="ic" data-a="mn" aria-label="Próximo mês">›</button></div><div class="prog"><span>Base Forte: <b>'+nd+' de '+tot+'</b></span><span>'+pc+'%</span></div><div class="track"><div class="fill" style="width:'+pc+'%"></div></div><div class="guest-bar"><span>⭐ Convidados / Evangelização no mês</span><b>'+guests.length+'</b></div></div>';
   h+='<div class="flt"><button class="fb'+(flt==='all'?' on':'')+'" data-a="flt" data-v="all">Todos ('+tot+')</button><button class="fb'+(flt==='p'?' on':'')+'" data-a="flt" data-v="p">Pendentes ('+(tot-nd)+')</button><button class="fb'+(flt==='d'?' on':'')+'" data-a="flt" data-v="d">Atendidos ('+nd+')</button></div>';
 
   if(!tot)h+='<div class="card empty">Nenhum jovem da Base Forte neste mês. Vá na aba “Base Forte” para adicionar.</div>';
@@ -629,6 +637,7 @@ function att(){
   }
 
   h+='<div class="action-stack">';
+  h+='<button class="btn-yel" style="margin-bottom:0" data-a="newguest">+ Atender Convidado / Evangelização</button>';
   h+='<button class="btn-em" data-a="sendcoord">📤 Enviar ao Coordenador (WhatsApp)</button>';
   h+='<button class="btn" data-a="copy">📋 Copiar atendimentos do mês</button>';
   h+='</div>';
@@ -708,7 +717,7 @@ function coordView(){
 
   // Visão Geral da Nação Invencível
   var h=header;
-  h+='<div class="card"><div class="mnav"><button class="ic" data-a="mp" aria-label="Mês anterior">‹</button><b>'+mlabel()+'</b><button class="ic" data-a="mn" aria-label="Próximo mês">›</button></div><p class="note" style="text-align:center;margin:8px 0 0">Consolidado geral de todas as tribos</p></div>';
+  h+='<div class="card month-card"><div class="mnav"><button class="ic" data-a="mp" aria-label="Mês anterior">‹</button><b>'+mlabel()+'</b><button class="ic" data-a="mn" aria-label="Próximo mês">›</button></div><p class="note" style="text-align:center;margin:8px 0 0">Consolidado geral de todas as tribos</p></div>';
   h+='<button class="btn-em" style="margin-bottom:14px" data-a="openimpcoord">📥 Colar Relatório de Líder (WhatsApp)</button>';
 
   var reports=[],totBase=0,totDone=0,totPend=0,totDoneM=0,totDoneF=0,totConv=0,totEvang=0,totSessions=0;
@@ -1173,10 +1182,8 @@ document.addEventListener('click',function(e){
   else if(a==='prole'){pickRole=v;render()}
   else if(a==='srole'){D.role=v;save();render()}
   else if(a==='tribe'){
-    var n=($('#ld')||{}).value;
     load(v);
-    D.role=pickRole;
-    if(n&&n.trim()){D.leader=n.trim()}
+    if(!D.role)D.role='Líder';
     save();
     ls(STORE_PRE+'mode','tribe');
     ls(STORE_PRE+'tribe',v);
