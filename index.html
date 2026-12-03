@@ -579,11 +579,11 @@ function render(){
 
 function head(){
   var sub='Nação Invencível'+(D.leader?' • '+esc(D.role||'Líder')+': '+esc(D.leader):' • '+esc(D.role||'Líder'));
-  return '<div class="head"><div class="badge"><img src="icon-192.png?v=2" alt="Nação Invencível" onerror="this.parentNode.textContent='🛡'"></div><div class="grow"><h1>Tribo '+esc(tribe)+'</h1><p>'+sub+'</p><p class="coord">'+COORD+'</p></div><button class="btn2" data-a="switch">Trocar</button></div>';
+  return '<div class="head"><div class="badge"><img src="icon-192.png?v=2" alt="Nação Invencível" onerror="this.parentNode.textContent=\'🛡\'"></div><div class="grow"><h1>Tribo '+esc(tribe)+'</h1><p>'+sub+'</p><p class="coord">'+COORD+'</p></div><button class="btn2" data-a="switch">Trocar</button></div>';
 }
 
 function pick(){
-  var h='<div class="head"><div class="badge"><img src="icon-192.png?v=2" alt="Nação Invencível" onerror="this.parentNode.textContent='🛡'"></div><div class="grow"><h1>Central de Atendimentos</h1><p>Nação Invencível</p><p class="coord">'+COORD+'</p></div></div>';
+  var h='<div class="head"><div class="badge"><img src="icon-192.png?v=2" alt="Nação Invencível" onerror="this.parentNode.textContent=\'🛡\'"></div><div class="grow"><h1>Central de Atendimentos</h1><p>Nação Invencível</p><p class="coord">'+COORD+'</p></div></div>';
   h+='<div class="card"><label style="margin-top:0">Escolha a sua tribo</label><div class="tribes">';
   TR.forEach(function(t){h+='<button class="tribe" data-a="tribe" data-v="'+t+'"><span>'+t+'</span><span>›</span></button>'});
   h+='</div><label style="margin-top:18px">Acesso da Coordenação</label><button class="tribe coord-entry" data-a="opencoord"><div><span>📊 Painel da Nação (Coordenador)</span><small>Resumo geral de todas as tribos + colar relatórios dos líderes</small></div><span>›</span></button><p class="note" style="margin-top:14px">Os dados de cada tribo ficam salvos somente neste aparelho.</p></div>';
